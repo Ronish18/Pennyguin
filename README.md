@@ -4,7 +4,9 @@ A mobile app that turns your monthly free spending money into the health bar of 
 
 > Database class semester project, Fall 2026. iOS app built with React Native and Expo.
 >
-> **Check-in 1: Scope, Schema, and Strategy (Week 7)**
+> **Check-in 1: Scope, Schema, and Strategy (Week 7)**: this page
+>
+> **Check-in 2: Normalization and Architectural Evolution (Week 11)**: [docs/checkin-2/checkin-2.md](docs/checkin-2/checkin-2.md)
 
 ---
 
