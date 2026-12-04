@@ -1,4 +1,4 @@
-# Fills the sign up form for ${USER} and lands on home. Run it from the sign up
+# Fills the sign up form for ${USER} and lands on penguin setup. Run it from the sign up
 # screen.
 appId: host.exp.Exponent
 ---
@@ -15,4 +15,4 @@ appId: host.exp.Exponent
 - tapOn:
     text: "Not Now"
     optional: true
-- assertVisible: "Hi ${USER}"
+- assertVisible: "Meet your penguin"

@@ -9,6 +9,7 @@ appId: host.exp.Exponent
     file: common/sign-up.yaml
     env:
       USER: ${output.user}
+- runFlow: common/penguin.yaml
 - tapOn: "Log out"
 - tapOn: "Log in"
 - assertVisible: "Email or username can't be blank."
