@@ -1,0 +1,25 @@
+# TC-01: sign up rejects bad input before anything reaches the database,
+# then accepts a valid account.
+appId: host.exp.Exponent
+---
+- runFlow: common/open-app.yaml
+- evalScript: ${output.user = 'tc01_' + Date.now().toString().slice(-6)}
+- tapOn: "New here? Create an account"
+- tapOn: "Sign up"
+- assertVisible: "Email is required."
+- assertVisible: "Username must be 3–20 letters, numbers or underscores."
+- assertVisible: "Password must be at least 8 characters."
+- tapOn: { text: "Email", index: 1 }
+- inputText: maya@
+- tapOn: { text: "Username", index: 1 }
+- inputText: "no spaces"
+- tapOn: { text: "Password", index: 1 }
+- inputText: short
+- tapOn: "Sign up"
+- assertVisible: "Enter a valid email address."
+- assertVisible: "Username must be 3–20 letters, numbers or underscores."
+- assertVisible: "Password must be at least 8 characters."
+- runFlow:
+    file: common/sign-up.yaml
+    env:
+      USER: ${output.user}

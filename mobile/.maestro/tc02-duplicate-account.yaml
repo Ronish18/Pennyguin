@@ -1,0 +1,22 @@
+# TC-02: the format checks pass, but the UNIQUE constraint on users.email
+# rejects a second account with the same email. The app shows a message
+# instead of crashing.
+appId: host.exp.Exponent
+---
+- runFlow: common/open-app.yaml
+- evalScript: ${output.user = 'tc02_' + Date.now().toString().slice(-6)}
+- tapOn: "New here? Create an account"
+- runFlow:
+    file: common/sign-up.yaml
+    env:
+      USER: ${output.user}
+- tapOn: "Log out"
+- tapOn: "New here? Create an account"
+- tapOn: { text: "Email", index: 1 }
+- inputText: ${output.user}@example.com
+- tapOn: { text: "Username", index: 1 }
+- inputText: ${output.user}_2
+- tapOn: { text: "Password", index: 1 }
+- inputText: penguin123
+- tapOn: "Sign up"
+- assertVisible: "That email is already registered."

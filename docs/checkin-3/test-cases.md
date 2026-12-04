@@ -1,0 +1,9 @@
+# Check-in 3: Test Cases
+
+Each case has a matching Maestro flow in `mobile/.maestro/`, and the demo video follows the same order. "Caught by" says which layer stops bad input: the app's checks in `validation.ts`, or the database constraint, with the error mapped by `dbErrors.ts`.
+
+| ID | Feature | Steps | Expected result | Caught by | Flow | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| TC-01 | Sign up validation | Submit an empty form, then `maya@`, `no spaces`, `short`, then valid values | Each field shows its own error and nothing is inserted. Valid values create the account and open home | App | `tc01-sign-up-validation.yaml` | Pass |
+| TC-02 | Duplicate account | Sign up, log out, sign up again with the same email and a new username | "That email is already registered." No crash | Database (`UNIQUE` on `users.email`) | `tc02-duplicate-account.yaml` | Pass |
+| TC-03 | Log in | Submit blank, then a wrong password, then the username in upper case with the right password | Blank and wrong password are rejected. The upper-case username logs in (`COLLATE NOCASE`) | App + database | `tc03-log-in.yaml` | Pass |

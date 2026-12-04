@@ -76,3 +76,22 @@ I used Claude Code in the terminal for this check-in. Each entry has the prompt,
 > 5. **Screens**: sign up and log in. Show errors inline under each field, and disable the submit button while saving. Hold the logged-in user in a React context (no persistence needed).
 >
 > Keep each PR small and focused, match the existing code style, typecheck, and run it on the iOS simulator before opening the PR. Note any place where Drizzle hides an error or generates surprising SQL, because I need one real example for the roadblock section.
+
+**Files changed**
+
+| PR | Files |
+| --- | --- |
+| #5 Start the check-in 3 AI log | `docs/checkin-3/ai-log.md` |
+| #6 Switch to Expo Router | `mobile/src/app/_layout.tsx`, `mobile/src/app/index.tsx`, `mobile/app.json`, `mobile/package.json`, `mobile/package-lock.json`, `mobile/tsconfig.json`; removed `mobile/App.tsx`, `mobile/index.ts` |
+| #7 Add input checks and readable database errors | `mobile/src/lib/validation.ts`, `mobile/src/lib/dbErrors.ts` |
+| #8 Add sign up and log in | `mobile/src/db/accounts.ts`, `mobile/src/db/client.ts`, `mobile/src/lib/session.tsx`, `mobile/src/components/Form.tsx`, `mobile/src/app/sign-up.tsx`, `mobile/src/app/log-in.tsx`, `mobile/src/app/index.tsx`, `mobile/src/app/_layout.tsx`, `mobile/package.json`, `mobile/package-lock.json` |
+| #9 Add UI tests for accounts | `mobile/.maestro/*`, `docs/checkin-3/test-cases.md`, `docs/checkin-3/ai-log.md` |
+
+**What I learned and checked**
+
+- **The real roadblock.** Drizzle wraps every SQLite failure in a `DrizzleQueryError` whose message is `Failed query: <sql> params: <values>` (`drizzle-orm/errors.js`). The actual reason, `Error code 19: UNIQUE constraint failed: users.email`, is only on `error.cause`. Showing or logging `error.message` would have hidden why the insert failed and printed the bound parameters, including the password hash. `dbErrors.ts` walks the cause chain instead, and the SQL logger hides params on queries that touch `password_hash`.
+- Drizzle's generated insert lists `"user_id"` explicitly with the value `null`. That's fine for an `INTEGER PRIMARY KEY` (SQLite assigns the rowid), but it isn't the SQL I would have written.
+- On SDK 58 the iOS header overlaps content unless the screen is a ScrollView with `contentInsetAdjustmentBehavior="automatic"`.
+- Expo Router pulled in `react-dom` 19.3.1, which conflicts with `react` 19.3.0. Pinning it with `npx expo install react-dom` fixed it without `--legacy-peer-deps`.
+- Maestro couldn't see React Native `testID`s inside Expo Go, so the flows tap inputs by their accessibility label. The first run failed because the iOS "Save Password?" sheet covered the home screen, so the flows now dismiss it.
+- TC-01 to TC-03 pass on the iOS 26.4 simulator.
