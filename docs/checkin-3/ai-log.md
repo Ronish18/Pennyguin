@@ -1,0 +1,78 @@
+# Check-in 3: AI Usage Log
+
+I used Claude Code in the terminal for this check-in. Each entry has the prompt, the files it changed, and what I decided or checked myself. Sessions 1–3 quote my prompts word for word. Starting with session 4, each piece of work begins from a detailed prompt that I drafted with Claude Code and reviewed before any code was written. I review every PR before merging it.
+
+---
+
+## Session 1: Planning check-in 3
+
+**Prompt**
+
+> I am working on the pennyguin repo for my database class project. It is time for checkin 3. read the repo and give me a list of things I need to do to meet the criteria for checkin 3:
+>
+> *(pasted the full Check-in 3 assignment: ORM/API integration, front-end validation, test cases and demo video, abstraction roadblock)*
+
+**Files changed:** none (planning only)
+
+**Result:** A checklist with five parts: build the Expo app with an ORM layer, check inputs on the front end, write test cases and record the demo, document an abstraction roadblock, and write this check-in. It also showed that the repo had no app code yet, only `db/` and `docs/`.
+
+---
+
+## Session 2: Choosing the backend
+
+**Prompt**
+
+> is supabase good for this?
+
+**Files changed:** none
+
+**Decision:** Keep SQLite with Drizzle ORM instead of Supabase. My schema uses SQLite-only features (`PRAGMA foreign_keys`, `GLOB` checks, `RAISE(ABORT)` triggers, local-time defaults, a generated column), and Check-in 2 designed for several accounts on one device. Supabase would mean porting all of that to Postgres, and its client is an HTTP API. That hides more of the SQL, which makes the roadblock section harder to write. Supabase is listed as future work.
+
+---
+
+## Session 3: Expo, SQLite and Drizzle setup
+
+**Prompt**
+
+> yes
+>
+> small focused prs that are specific and written like i made them not an ai
+
+**Files changed**
+
+| PR | Files |
+| --- | --- |
+| #2 Scaffold the Expo app | `mobile/App.tsx`, `mobile/app.json`, `mobile/index.ts`, `mobile/package.json`, `mobile/package-lock.json`, `mobile/tsconfig.json`, `mobile/.gitignore`, `mobile/assets/*` |
+| #3 Add Drizzle schema and migrations | `mobile/src/db/schema.ts`, `mobile/drizzle/0000_init.sql`, `mobile/drizzle/0001_lookup_data.sql`, `mobile/drizzle/migrations.js`, `mobile/drizzle/meta/*`, `mobile/drizzle.config.ts`, `mobile/babel.config.js`, `mobile/metro.config.js`, `mobile/app.json`, `mobile/package.json`, `mobile/package-lock.json` |
+| #4 Open the database and run migrations on launch | `mobile/src/db/client.ts`, `mobile/App.tsx` |
+
+**What I learned and checked**
+
+- drizzle-kit can't generate my triggers, GLOB checks or `COLLATE NOCASE`, so migration 0000 is my own `db/schema.sql` with a `--> statement-breakpoint` between statements. The Expo driver prepares one statement at a time, so without the breakpoints only the first `CREATE TABLE` would run.
+- Drizzle's migrator wraps every migration in one `BEGIN … COMMIT` (`sqlite-core/dialect.js` in `node_modules`). SQLite ignores `PRAGMA foreign_keys` inside a transaction, so putting it in the migration would leave foreign keys off without any error. It goes on the connection in `client.ts` instead. This is the start of my roadblock section.
+- I ran both migrations in SQLite 3.54 the same way Drizzle does. The constraints rejected a $0 amount, a blank merchant, an expense in a month that isn't set up, an edit to a saved expense, and a purchase of an item that doesn't exist.
+- Launched on the iOS simulator: the SQL log shows both migrations running in one transaction, and the screen reads "Database ready: 10 shop items".
+
+---
+
+## Session 4: Navigation, input checks, sign up and log in
+
+**Prompt**
+
+> Add Expo Router (SDK 58, routes in `mobile/src/app/`) and build the account flow for Pennyguin on top of the Drizzle setup from PRs #2–#4.
+>
+> 1. **Input checks** (`src/lib/validation.ts`): pure functions that return either the cleaned value or an error message, so a screen can show the error before anything reaches SQLite. Cover:
+>    - email format
+>    - username: 3–20 characters, letters/numbers/underscore
+>    - password: at least 8 characters
+>    - money: numeric, positive, at most 2 decimals, below a sane maximum
+>    - non-blank text after trimming
+>    - penguin name
+>
+>    Write them to match the CHECK constraints in `db/schema.sql`, so the app and the database agree on what's valid.
+> 2. **Database error mapping** (`src/lib/dbErrors.ts`): turn SQLite errors that make it through Drizzle (UNIQUE, CHECK, FOREIGN KEY, and my `RAISE(ABORT)` trigger messages) into messages a user can read. The app should never crash on a constraint error. The database stays the last line of defense.
+> 3. **Passwords**: hash with expo-crypto (SHA-256 with a random per-user salt, stored as `salt:hash`). Never store or log the plain password. Turn the Drizzle query logger off for the insert that writes the hash, or make sure only the hash shows in the log.
+> 4. **Account queries** (`src/db/accounts.ts`): `createUser`, `findUserByLogin` (email or username, case-insensitive the same way `COLLATE NOCASE` is) and `verifyPassword`. Use Drizzle's query builder, not raw SQL strings.
+> 5. **Screens**: sign up and log in. Show errors inline under each field, and disable the submit button while saving. Hold the logged-in user in a React context (no persistence needed).
+>
+> Keep each PR small and focused, match the existing code style, typecheck, and run it on the iOS simulator before opening the PR. Note any place where Drizzle hides an error or generates surprising SQL, because I need one real example for the roadblock section.
