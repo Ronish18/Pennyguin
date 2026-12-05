@@ -1,0 +1,79 @@
+# TC-05: month setup rejects bad money values, duplicate bill names and a
+# free budget of $0 or less, none of which a single CHECK constraint can catch.
+appId: host.exp.Exponent
+---
+- runFlow: common/open-app.yaml
+- evalScript: ${output.user = 'tc05_' + Date.now().toString().slice(-6)}
+- tapOn: "New here? Create an account"
+- runFlow:
+    file: common/sign-up.yaml
+    env:
+      USER: ${output.user}
+- runFlow: common/penguin.yaml
+- assertVisible: "Set up this month"
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- assertVisible: "Income is required."
+- assertVisible: "Savings goal is required."
+
+- scrollUntilVisible:
+    element: "Monthly income"
+    direction: UP
+- tapOn: { text: "Monthly income", index: 1 }
+- inputText: "12.345"
+- pressKey: Enter
+- tapOn: { text: "Savings goal", index: 1 }
+- inputText: "200"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- assertVisible: "Income must be a dollar amount like 12.50."
+
+- scrollUntilVisible:
+    element: "Monthly income"
+    direction: UP
+- tapOn: { text: "Monthly income", index: 1 }
+- eraseText
+- inputText: "1000"
+- pressKey: Enter
+- tapOn: { text: "Bill 1 name", index: 1 }
+- inputText: Rent
+- pressKey: Enter
+- tapOn: { text: "Bill 1 amount", index: 1 }
+- inputText: "900"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- assertVisible: ".*use up all of your income.*"
+
+- tapOn: "+ Add another bill"
+- tapOn: { text: "Bill 2 name", index: 1 }
+- inputText: rent
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Bill 2 amount"
+- tapOn: { text: "Bill 2 amount", index: 1 }
+- inputText: "50"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- assertVisible: "You already have a bill called rent."
+
+- scrollUntilVisible:
+    element: "Remove bill 2"
+- tapOn: "Remove bill 2"
+- scrollUntilVisible:
+    element: "Monthly income"
+    direction: UP
+- tapOn: { text: "Monthly income", index: 1 }
+- eraseText
+- inputText: "3200"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- assertVisible: "Hi ${output.user}"
