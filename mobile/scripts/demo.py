@@ -101,7 +101,7 @@ def run_flow(flow, args):
 def check_tools():
     booted = run(["xcrun", "simctl", "list", "devices", "booted"]).stdout
     if "Booted" not in booted:
-        sys.exit("No simulator is running. Open one with: open -a Simulator")
+        sys.exit("No simulator is running. Open one from Xcode: Xcode → Open Developer Tool → Simulator.")
     if not shutil.which("maestro"):
         sys.exit("Maestro isn't installed. See mobile/.maestro/README.md")
 
