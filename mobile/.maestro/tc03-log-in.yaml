@@ -1,0 +1,31 @@
+# TC-03: log in rejects a wrong password, then accepts the right one using
+# the username in a different case (COLLATE NOCASE).
+appId: host.exp.Exponent
+---
+- runFlow: common/open-app.yaml
+- evalScript: ${output.user = 'tc03_' + Date.now().toString().slice(-6)}
+- tapOn: "New here? Create an account"
+- runFlow:
+    file: common/sign-up.yaml
+    env:
+      USER: ${output.user}
+- tapOn: "Log out"
+- tapOn: "Log in"
+- assertVisible: "Email or username can't be blank."
+- tapOn: { text: "Email or username", index: 1 }
+- inputText: ${output.user}
+- tapOn: { text: "Password", index: 1 }
+- inputText: wrongpassword
+- tapOn: "Log in"
+- assertVisible: "Wrong email/username or password."
+- tapOn: { text: "Email or username", index: 1 }
+- eraseText
+- inputText: ${output.user.toUpperCase()}
+- tapOn: { text: "Password", index: 1 }
+- eraseText
+- inputText: penguin123
+- tapOn: "Log in"
+- tapOn:
+    text: "Not Now"
+    optional: true
+- assertVisible: "Hi ${output.user}"
