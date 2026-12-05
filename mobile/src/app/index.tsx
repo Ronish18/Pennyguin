@@ -1,4 +1,5 @@
-import { Redirect } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
+import { useCallback, useReducer } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button, Screen } from '@/components/Form';
@@ -14,6 +15,11 @@ const money = (n: number) => `$${n.toFixed(2)}`;
 
 export default function Home() {
   const { user, setUser } = useSession();
+  // Re-read the summary whenever home comes back into view, e.g. after
+  // logging an expense.
+  const [, refresh] = useReducer((n: number) => n + 1, 0);
+  useFocusEffect(useCallback(() => refresh(), []));
+
   if (!user) return <Redirect href="/log-in" />;
   const penguin = getPenguin(user.userId);
   if (!penguin) return <Redirect href="/penguin-setup" />;
@@ -44,7 +50,11 @@ export default function Home() {
         <Stat label="Emergencies" value={`${money(summary.emergencySpent)} (${summary.emergencyCount})`} />
       </View>
 
-      <Button title="Log out" onPress={() => setUser(null)} />
+      <Button title="Log expense" onPress={() => router.push('/log-spending?kind=expense')} />
+      <Button title="Log emergency" onPress={() => router.push('/log-spending?kind=emergency')} />
+      <Text style={styles.logOut} onPress={() => setUser(null)} accessibilityRole="button">
+        Log out
+      </Text>
     </Screen>
   );
 }
@@ -69,4 +79,5 @@ const styles = StyleSheet.create({
   stat: { width: '50%' },
   statLabel: { color: '#6b7280' },
   statValue: { fontSize: 18, fontWeight: '600' },
+  logOut: { color: '#6b7280', textAlign: 'center', marginTop: 20 },
 });

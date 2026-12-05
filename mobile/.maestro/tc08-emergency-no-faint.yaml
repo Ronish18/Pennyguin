@@ -1,0 +1,20 @@
+# TC-08: a $2000 emergency drains health to 0% but the penguin doesn't faint,
+# because only regular spending counts toward fainting (business rule 7).
+appId: host.exp.Exponent
+---
+- evalScript: ${output.user = 'tc08_' + Date.now().toString().slice(-6)}
+- runFlow:
+    file: common/new-user-with-month.yaml
+    env:
+      USER: ${output.user}
+- runFlow:
+    file: common/spend.yaml
+    env:
+      KIND: emergency
+      TEXT_LABEL: What happened
+      AMOUNT: "2000"
+      WHAT: Vet visit
+- assertVisible: "Health 0.0% · Exhausted"
+- assertVisible: "Emergencies: \\$2000\\.00 \\(1\\)"
+- assertVisible: "Spent: \\$0\\.00"
+- assertNotVisible: "Pebble fainted this month."

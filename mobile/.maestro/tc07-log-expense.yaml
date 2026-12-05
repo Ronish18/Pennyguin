@@ -1,0 +1,42 @@
+# TC-07: expense entry rejects $0 and a blank merchant, Cancel on the
+# confirmation saves nothing, and a confirmed $50 expense lowers health to
+# (1500 - 50) / 1500 = 96.7%.
+appId: host.exp.Exponent
+---
+- evalScript: ${output.user = 'tc07_' + Date.now().toString().slice(-6)}
+- runFlow:
+    file: common/new-user-with-month.yaml
+    env:
+      USER: ${output.user}
+
+- tapOn: "Log expense"
+- tapOn: "Save expense"
+- assertVisible: "Amount is required."
+- assertVisible: "Merchant can't be blank."
+- tapOn: { text: "Amount", index: 1 }
+- inputText: "0"
+- pressKey: Enter
+- tapOn: { text: "Merchant", index: 1 }
+- inputText: "   "
+- pressKey: Enter
+- tapOn: "Save expense"
+- assertVisible: "Amount must be more than \\$0."
+- assertVisible: "Merchant can't be blank."
+
+- tapOn: { text: "Amount", index: 1 }
+- eraseText
+- inputText: "50"
+- pressKey: Enter
+- tapOn: { text: "Merchant", index: 1 }
+- eraseText
+- inputText: Dillons
+- pressKey: Enter
+- tapOn: "Save expense"
+- assertVisible: "Log \\$50.00 at Dillons\\? This can't be edited or deleted later."
+- tapOn: "Cancel"
+- tapOn: "Save expense"
+- tapOn: "Log it"
+
+- assertVisible: "Health 96.7% · Happy"
+- assertVisible: "Spent: \\$50\\.00"
+- assertVisible: "Left to spend: \\$1450\\.00"

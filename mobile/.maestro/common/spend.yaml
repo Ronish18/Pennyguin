@@ -1,0 +1,14 @@
+# Logs ${AMOUNT} for ${WHAT} from home and confirms it. KIND is "expense" or
+# "emergency", TEXT_LABEL is "Merchant" or "What happened".
+appId: host.exp.Exponent
+---
+- tapOn: "Log ${KIND}"
+- tapOn: { text: "Amount", index: 1 }
+- inputText: ${AMOUNT}
+- pressKey: Enter
+- tapOn: { text: "${TEXT_LABEL}", index: 1 }
+- inputText: ${WHAT}
+- pressKey: Enter
+- tapOn: "Save ${KIND}"
+- assertVisible: "Are you sure?"
+- tapOn: "Log it"

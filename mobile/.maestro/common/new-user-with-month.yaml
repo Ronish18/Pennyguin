@@ -1,0 +1,10 @@
+# Signs up ${USER}, creates Pebble and sets up a $1500 free budget, ending on
+# home.
+appId: host.exp.Exponent
+---
+- runFlow: open-app.yaml
+- tapOn: "New here? Create an account"
+- runFlow: sign-up.yaml
+- runFlow: penguin.yaml
+- runFlow: month.yaml
+- assertVisible: "Health 100.0% · Happy"
