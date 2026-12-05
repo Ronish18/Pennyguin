@@ -1,0 +1,21 @@
+# TC-04: penguin setup needs a name and a color from the colors table.
+appId: host.exp.Exponent
+---
+- runFlow: common/open-app.yaml
+- evalScript: ${output.user = 'tc04_' + Date.now().toString().slice(-6)}
+- tapOn: "New here? Create an account"
+- runFlow:
+    file: common/sign-up.yaml
+    env:
+      USER: ${output.user}
+- tapOn: "Save penguin"
+- assertVisible: "Penguin name can't be blank."
+- assertVisible: "Pick a color."
+- tapOn: { text: "Penguin name", index: 1 }
+- inputText: "   "
+- tapOn: "Save penguin"
+- assertVisible: "Penguin name can't be blank."
+- tapOn: { text: "Penguin name", index: 1 }
+- eraseText
+- runFlow: common/penguin.yaml
+- assertVisible: "Hi ${output.user}"

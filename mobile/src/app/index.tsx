@@ -2,11 +2,13 @@ import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/Form';
+import { getPenguin } from '@/db/penguins';
 import { useSession } from '@/lib/session';
 
 export default function Home() {
   const { user, setUser } = useSession();
   if (!user) return <Redirect href="/log-in" />;
+  if (!getPenguin(user.userId)) return <Redirect href="/penguin-setup" />;
 
   return (
     <View style={styles.center}>

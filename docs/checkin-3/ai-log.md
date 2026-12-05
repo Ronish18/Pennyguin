@@ -95,3 +95,21 @@ I used Claude Code in the terminal for this check-in. Each entry has the prompt,
 - Expo Router pulled in `react-dom` 19.3.1, which conflicts with `react` 19.3.0. Pinning it with `npx expo install react-dom` fixed it without `--legacy-peer-deps`.
 - Maestro couldn't see React Native `testID`s inside Expo Go, so the flows tap inputs by their accessibility label. The first run failed because the iOS "Save Password?" sheet covered the home screen, so the flows now dismiss it.
 - TC-01 to TC-03 pass on the iOS 26.4 simulator.
+
+---
+
+## Session 5: Penguin setup, month setup, health and spending
+
+**Prompt**
+
+> Build the core Pennyguin loop on top of the account flow from PRs #6–#9: penguin setup, month setup, the home screen with the health bar, and logging expenses and emergencies. Follow the business rules in `docs/checkin-2/checkin-2.md` section 2 exactly.
+>
+> 1. **Routing**: after log in, send the user to penguin setup if they have no penguin, then to month setup if the current month (local time, `YYYY-MM`) has no `budget_months` row, otherwise home.
+> 2. **Penguin setup**: name (required, trimmed, 20 characters max) and a color chosen from the `colors` table, not hard-coded. Insert one `penguins` row.
+> 3. **Month setup**: income, savings goal and any number of bills (name + amount). Check every field with `validation.ts`, reject duplicate bill names in the form (the database has `UNIQUE (user_id, bill_name)` as a backup), and check that **free budget = income − bills − savings goal is above $0**. The database can't enforce that rule because it spans three tables, and `month_summary` divides by it. Save the month, bills and `bill_amounts` in **one transaction**, so a failure doesn't leave a month without its bills.
+> 4. **New months**: when a month passes, create the new `budget_months` row automatically by carrying over the previous income and savings goal (Check-in 2 limitation: "the app creates each new month automatically"). Bills carry over on their own through `effective_month`.
+> 5. **Home screen**: read the current month from the `month_summary` view through Drizzle. Show the penguin's name and color, the health bar and %, mood, free budget, regular spending and emergency spending. Never compute health in JavaScript, because the view is the source of truth.
+> 6. **Expense and emergency entry**: expenses are amount + merchant, emergencies are description + amount. Both need an "Are you sure?" confirmation because saved rows can never be edited or deleted (the triggers). Don't send `logged_at` or `month`: the database fills in local time, and `month` is a generated column.
+> 7. **Tests**: add Maestro flows and rows in `docs/checkin-3/test-cases.md` for each feature. Include at least one case the app rejects (free budget ≤ 0, $0 expense, blank merchant) and one where the health bar and mood change after an expense.
+>
+> Keep each PR small, typecheck, run the flows on the iOS simulator before opening each PR, and write down any SQL Drizzle generates that surprises me.

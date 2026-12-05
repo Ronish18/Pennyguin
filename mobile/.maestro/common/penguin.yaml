@@ -1,0 +1,7 @@
+# Names the new user's penguin and picks a color. Run it from penguin setup.
+appId: host.exp.Exponent
+---
+- tapOn: { text: "Penguin name", index: 1 }
+- inputText: Pebble
+- tapOn: "Blue"
+- tapOn: "Save penguin"
