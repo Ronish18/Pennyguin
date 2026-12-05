@@ -1,36 +1,24 @@
-# Check-in 3: Demo Video Script
+# Check-in 3: Demo Video Script (~5 minutes)
 
-The video follows [test-cases.md](test-cases.md) in order. For each case: say the ID and what it checks, do the steps, then point at the result and say which layer caught it (the app's check or the database).
+The video follows [test-cases.md](test-cases.md) in order. Cases that share a screen are grouped, so each one is a quick step instead of its own segment. Say each ID out loud as you do it.
 
 ## Before recording
 
-1. Reset the database so TC-13 can buy an item (see `mobile/.maestro/README.md`).
-2. Start the app: `cd mobile && npx expo start --ios --clear`.
-3. Arrange the screen so the simulator is on one side and the Metro terminal is on the other. The terminal shows the SQL Drizzle sends, which is what makes the integration and roadblock parts visible.
-4. Record the screen with QuickTime (File → New Screen Recording) so your voice and the terminal are both captured. `xcrun simctl io booted recordVideo demo.mov` only records the simulator.
-
-Two ways to do the walkthrough:
-- **By hand**: tap through each case yourself while explaining it. This is clearest for the validation steps.
-- **Automated**: run `maestro test .maestro/tc01-sign-up-validation.yaml` (and so on) one case at a time and narrate while it taps. It's consistent, and it shows the test cases are real, repeatable tests.
+1. Reset the database (see `mobile/.maestro/README.md`) and start the app with `cd mobile && npx expo start --ios --clear`.
+2. Put the simulator on one side and the Metro terminal on the other. The terminal shows the SQL Drizzle sends.
+3. Record with QuickTime (File → New Screen Recording) so your voice and the terminal are both captured.
+4. Have the test values ready to paste so typing doesn't eat the time: `maya@`, `no spaces`, `short`, `penguin123`, `12.345`.
 
 ## Script
 
-| Time | Case | Show | Say |
+| Time | Cases | Do | Say |
 | --- | --- | --- | --- |
-| 0:00 | Intro | Home screen with a penguin | Pennyguin turns this month's free spending money into a penguin's health. Built with Expo, Drizzle ORM and SQLite, on the normalized schema from Check-in 2. |
-| 0:30 | Architecture | `checkin-3.md` section 1 diagram | Screens check input first, the data access layer calls Drizzle, and SQLite still enforces every constraint and trigger from Check-in 2. |
-| 1:00 | TC-01 | Sign up with an empty form, then `maya@` / `no spaces` / `short` | Each field is checked in the app before anything reaches the database. |
-| 1:30 | TC-02 | Sign up again with the same email | This one passes the app's checks. The database's UNIQUE constraint rejects it. Point at the terminal: the `insert into "users"` line, then `UNIQUE constraint failed: users.email`. Explain that Drizzle hides this on `error.cause`. That's the roadblock, covered in detail at the end. |
-| 2:15 | TC-03 | Wrong password, then the username in capitals | Passwords are salted hashes. The username matches regardless of case because of `COLLATE NOCASE`. |
-| 2:45 | TC-04 | Penguin with no name and no color, then Pebble + Blue | The colors come from the `colors` table, so the choice always satisfies the foreign key. |
-| 3:15 | TC-05 | Month setup: `12.345`, then $1000 income / $900 rent / $200 savings, then a duplicate bill | The free budget rule spans three tables, so only the app can check it. Point at the `begin … commit` in the terminal: the month and its bills save in one transaction. |
-| 4:00 | TC-06 | Home screen at 100% | Every number comes from the `month_summary` view. The app does no health math. |
-| 4:20 | TC-07 | $0, a blank merchant, then $50 at Dillons, Cancel, then Log it | Saved spending can never be edited (the triggers), so the app confirms first. Health goes to 96.7%. |
-| 5:00 | TC-08 | A $2000 vet visit emergency | Health drops to 0% but the penguin doesn't faint. Only regular spending causes a faint (business rule 7). |
-| 5:30 | TC-09 | Three $500 expenses | Mood follows the `mood_bands` table: Content, then Tired, then Fainted. |
-| 6:15 | TC-10 | Load sample accounts, log in as `maya_k` | Her last month was November. December was created automatically, and the bills carried over through `effective_month`. |
-| 6:45 | TC-11 | History and tokens | Streaks use window functions, which Drizzle can't build, so this is my Check-in 2 SQL through Drizzle's `sql` tag. The numbers match my hand-calculated answer key. |
-| 7:30 | TC-12 | Try the Top Hat, take off and put back the Beanie | The token balance is computed, so the app checks it before buying. Wearing an item is an upsert on the one-item-per-slot primary key. |
-| 8:00 | TC-13 | Devon buys the Ice Cream Cone | Confirm, tokens go to 0, he wears it. |
-| 8:30 | Roadblock | `checkin-3.md` section 5.1 and `node_modules/drizzle-orm/errors.js` | Walk through it: matching on `error.message` didn't work. I logged the generated SQL, read `DrizzleQueryError` in the library source, found the real error on `error.cause`, and saw that the message leaked the params. Then show `rootCause()`. Mention `.get()` with no `LIMIT` (5.2) and the ignored `PRAGMA` (5.3). |
-| 10:00 | End | `mobile/.maestro` | All 13 cases are automated Maestro flows and pass on the simulator. |
+| 0:00 | Intro | Log in screen | Pennyguin: a penguin whose health is this month's free spending money. Expo, Drizzle ORM and SQLite, on my Check-in 2 schema. Screens check input first, and SQLite still enforces every constraint. |
+| 0:20 | TC-01, 02, 03 | Sign up with empty fields, then the bad values, then valid values. Log out and sign up again with the same email. Log in with a wrong password, then the username in capitals | TC-01: the app catches bad input before the database. TC-02 gets past the app but the database's UNIQUE constraint rejects it. Point at `UNIQUE constraint failed: users.email` in the terminal. TC-03: wrong password rejected, and case is ignored because of `COLLATE NOCASE`. |
+| 1:20 | TC-04, 05 | Save the penguin empty, then Pebble + Blue. Month setup: `12.345`, then $1000 income / $900 rent / $200 savings, then fix the income to $3200 | TC-04: the colors come from the `colors` table. TC-05: free budget spans three tables, so only the app can check it. Point at `begin … commit`: the month and its bills save together. |
+| 2:05 | TC-06, 07, 08, 09 | Home at 100%. Log a $0 expense (rejected), then $50 at Dillons → confirm. Log a $2000 emergency. Log a $1450 expense | TC-06: every number comes from the `month_summary` view. TC-07: spending can't be edited because of the triggers, so the app asks first, and health goes to 96.7%. TC-08: the emergency takes health to 0% but no faint. TC-09: regular spending reaches the budget and the penguin faints. |
+| 3:20 | TC-10, 11, 12, 13 | Load sample accounts, log in as `maya_k`, open History, open the Shop and try the Top Hat, take off and put back the Beanie. Log in as `devon_p` and buy the Ice Cream Cone | TC-10: December was created from November automatically. TC-11: streaks use window functions through Drizzle's `sql` tag, and they match my Check-in 2 answer key. TC-12: the token balance is computed, so the app checks it. TC-13: buy, tokens go to 0, wear it. |
+| 4:20 | Roadblock | `checkin-3.md` section 5.1 | Drizzle wraps SQLite errors, so `error.message` was the SQL and its params, and the real error was on `error.cause`. I found it by logging the generated SQL and reading Drizzle's source, then fixed it by walking the cause chain. The full walkthrough is in the write-up. |
+| 4:50 | End | `mobile/.maestro` | All 13 cases are also automated Maestro flows and pass. |
+
+TC-09's automated flow also shows the mood going Content → Tired → Fainted. In the video, TC-08 and TC-09 share one account to save time, so the emergency has already taken health to 0% before the faint.

@@ -6,7 +6,7 @@
 | --- | --- |
 | This document | Architecture, the ORM layer, front-end validation, testing, and the abstraction roadblocks |
 | [test-cases.md](test-cases.md) | The 13 required test cases. The demo video follows them in order |
-| [demo-script.md](demo-script.md) | What to show and say for each test case in the video |
+| [demo-script.md](demo-script.md) | What to show and say in the ~5 minute demo video |
 | [ai-log.md](ai-log.md) | Every Claude Code session: prompt, files changed, what I checked |
 | [mobile/](../../mobile) | The Expo app (iOS, React Native, SDK 58) |
 | [mobile/.maestro/](../../mobile/.maestro) | Automated UI tests, one flow per test case |
