@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Runs the check-in 3 demo video: resets the app, opens Metro, then walks
+"""Runs the check-in 3 demo video: resets the app, starts Metro, then walks
 through docs/checkin-3/demo-script.md one segment at a time. Each segment
 prints what to say, waits for Enter, runs its Maestro flow in the simulator,
-then prints what to point at.
+then prints what to point at. The app's SQL log prints in this same terminal.
 
     npm run demo                  # the real recording
     npm run demo -- --auto --yes  # dry run with no pauses, to check it works
@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -25,8 +26,11 @@ SCRIPT = MOBILE.parent / "docs" / "checkin-3" / "demo-script.md"
 FLOWS = MOBILE / ".maestro" / "demo"
 EXPO_GO = "host.exp.Exponent"
 JAVA_HOME = "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
+METRO_LOG = Path(tempfile.gettempdir()) / "pennyguin-metro.log"
 
-BOLD, DIM, CYAN, GREEN, RED, RESET = "\033[1m", "\033[2m", "\033[36m", "\033[32m", "\033[31m", "\033[0m"
+BOLD, DIM, CYAN, GREEN, RED, YELLOW, RESET = (
+    "\033[1m", "\033[2m", "\033[36m", "\033[32m", "\033[31m", "\033[33m", "\033[0m"
+)
 
 
 def parse_segments():
@@ -120,20 +124,56 @@ def reset_database(args):
     print("Database reset.")
 
 
+def metro_running():
+    return bool(run(["lsof", "-ti", "tcp:8081"]).stdout.strip())
+
+
+# Metro writes to a log file instead of this terminal, so it keeps running if
+# the runner is stopped and --from can pick up the same session.
 def start_metro():
-    log = Path(tempfile.gettempdir()) / "pennyguin-metro.log"
-    log.write_text("")
-    command = f"cd {MOBILE} && npx expo start --ios --clear 2>&1 | tee {log}"
-    opened = run(["osascript", "-e", f'tell application "Terminal" to do script "{command}"'])
-    if opened.returncode != 0:
-        sys.exit(f"Couldn't open a Terminal window for Metro. Run this yourself, then use --from 1:\n  {command}")
-    print("Metro is starting in a new Terminal window…", flush=True)
+    with METRO_LOG.open("w") as log:
+        subprocess.Popen(
+            ["npx", "expo", "start", "--ios", "--clear"],
+            cwd=MOBILE,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            env={**os.environ, "CI": "1"},
+            start_new_session=True,
+        )
+    print("Starting Metro and opening the app…", flush=True)
     for _ in range(90):
-        if "Bundled" in log.read_text(errors="ignore"):
+        if "Bundled" in METRO_LOG.read_text(errors="ignore"):
             print("Metro is ready.")
             return
         time.sleep(2)
-    sys.exit(f"Metro didn't finish bundling in 3 minutes. Check the Metro window (log: {log}).")
+    sys.exit(f"Metro didn't finish bundling in 3 minutes. See {METRO_LOG}.")
+
+
+# Prints the app's log entries (the SQL from the Drizzle logger, warnings and
+# errors) as they arrive, skipping Metro's own output. Multi-line raw SQL
+# continues on indented lines, which belong to the entry above them.
+def follow_app_log():
+    app_line = re.compile(r"^\s*(LOG|WARN|ERROR)\s")
+
+    def follow():
+        color = None
+        with METRO_LOG.open(errors="ignore") as log:
+            log.seek(0, os.SEEK_END)
+            while True:
+                line = log.readline()
+                if not line:
+                    time.sleep(0.2)
+                    continue
+                if app_line.match(line):
+                    color = YELLOW if line.lstrip().startswith("LOG") else RED
+                    print(f"{color}  │ {line.strip()}{RESET}", flush=True)
+                elif color and line.startswith((" ", "\t")):
+                    if line.strip():
+                        print(f"{color}  │   {line.rstrip()}{RESET}", flush=True)
+                else:
+                    color = None
+
+    threading.Thread(target=follow, daemon=True).start()
 
 
 def main():
@@ -152,11 +192,15 @@ def main():
         print("Loading the sample accounts (off camera)…")
         run_flow("00-prep.yaml", args)
         print(
-            f"\n{BOLD}Ready.{RESET} Arrange the windows: Simulator and the Metro window side by side, this window "
-            "outside the recorded area.\nStart the recording: QuickTime → File → New Screen Recording → Options → "
+            f"\n{BOLD}Ready.{RESET} Put the Simulator and this terminal side by side. The app's SQL log will "
+            "print here in yellow.\nStart the recording: QuickTime → File → New Screen Recording → Options → "
             "Microphone → select the area → Record.\n"
         )
         wait(args, "Press Enter once you're recording")
+    elif not metro_running():
+        sys.exit("Metro isn't running, so the app's session is gone. Start over with: npm run demo")
+
+    follow_app_log()
 
     for segment in segments:
         if segment["number"] < args.start:
@@ -173,6 +217,7 @@ def main():
         wait(args)
 
     print(f"\n{GREEN}All done. Stop the recording.{RESET}")
+    print(f"{DIM}Metro is still running in the background. Stop it with: pkill -f 'expo start'{RESET}")
 
 
 if __name__ == "__main__":

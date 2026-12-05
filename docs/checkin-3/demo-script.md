@@ -8,7 +8,7 @@ cd mobile && npm run demo
 
 ## How it works
 
-The runner resets the database, opens Metro in its own Terminal window (that's where the SQL log appears), and loads the sample accounts. Then it asks you to start recording. After that, every segment below runs the same way:
+The runner resets the database, starts Metro in the background, and loads the sample accounts. From then on, the app's SQL log prints in the same terminal as your cues, in yellow, so it's in the recording next to the Simulator. Then it asks you to start recording. After that, every segment below runs the same way:
 
 1. The runner prints **Before**. Say it while the app sits still, then press **Enter**.
 2. Maestro taps and types in the simulator, and stops on the result.
@@ -18,8 +18,8 @@ Nothing happens until you press Enter, so take your time. If you stumble, pause,
 
 ## Setting up the recording
 
-- **Layout:** Simulator on the left, the Metro window on the right, and the runner's Terminal window somewhere outside the recorded area (bottom corner, or a second display).
-- **Record:** QuickTime → File → New Screen Recording → Options → Microphone: your mic → drag to select just the Simulator + Metro area → Record.
+- **Layout:** Simulator on the left, the runner's terminal on the right. Keep this script (or your editor) in a separate window outside the recorded area. The terminal shows the prompts too, so try not to read from it on camera; glance at the bold line, then look back at the Simulator.
+- **Record:** QuickTime → File → New Screen Recording → Options → Microphone: your mic → drag to select just the Simulator + terminal area → Record.
 - **Voice:** talk a little slower than feels natural. Say each test case ID clearly ("T C oh-one"), because the professor will be checking them off.
 - **Pointing:** move the mouse to whatever you're talking about. The cursor shows up in the recording, so it's your pointer.
 
@@ -31,7 +31,7 @@ flow: none
 **Before** (relaxed, about 20 seconds, the log in screen is showing)
 > Hi, this is my Check-in 3 demo for Pennyguin. Pennyguin is a budgeting app where your free spending money for the month is a penguin's health. Every purchase drains it, and if you spend all of it, the penguin faints.
 > It's an iOS app built with Expo and React Native. It talks to SQLite through the Drizzle ORM, and the database is the normalized schema from Check-in 2, with all of its constraints and triggers.
-> On the right is the Metro terminal. Every SQL statement the ORM sends shows up there, so you can see what's happening underneath.
+> On the right is my terminal. The yellow lines are every SQL statement the ORM sends, so you can see what's happening underneath.
 > I'll go through my test cases in order. They're all automated, so the taps you'll see are my Maestro test flows.
 
 **After** (no pause needed)
@@ -52,9 +52,10 @@ flow: 03-duplicate-email.yaml
 **Before** (this is an important one, slow down a little)
 > T C oh-two. Now I'll fix the format, but I'll use maya at example dot com, which already belongs to a sample account. The app can't know an email is taken until it actually tries to save it, so this one gets past the front-end checks.
 
-**After** (point at the red message, then at the Metro window, at the `insert into "users"` line and the `UNIQUE constraint failed` line under it)
+**After** (point at the red message, then in the terminal at the yellow `insert into "users"` line and the red `UNIQUE constraint failed` line under it)
 > The database's UNIQUE constraint rejected it, and the app shows "That email is already registered" instead of crashing.
 > In the terminal you can see the insert that Drizzle sent, and right under it the real SQLite error, UNIQUE constraint failed on users dot email. Getting to that error is actually my abstraction roadblock. Drizzle hides it, and I'll explain how at the end.
+> The insert shows up twice, but it only runs once. That's just how Drizzle logs this kind of query, which I'll come back to.
 > Also notice the parameters in the log are question marks. My logger hides them on any query that touches the password hash.
 
 ## 04 · TC-01 · Sign up succeeds
@@ -108,8 +109,8 @@ flow: 09-month-save.yaml
 **Before** (steady)
 > I'll remove that bill, set the income to thirty-two hundred, and start the month.
 
-**After** (first the Metro window at `begin` … `commit`, then the home screen numbers)
-> In the terminal there's a begin, the insert for the month, the bill, the bill amount, and a commit. That's one transaction, so the month can never be saved without its bills. The bill insert shows up twice, but that's only Drizzle logging it twice. It runs once, which I checked in Drizzle's source.
+**After** (first the terminal at the yellow `begin` … `commit` lines, then the home screen numbers)
+> In the terminal there's a begin, the insert for the month, the bill, the bill amount, and a commit. That's one transaction, so the month can never be saved without its bills. The bill insert shows up twice for the same reason as before. Drizzle logs it twice, but it runs once, which I checked in Drizzle's source.
 > This is T C oh-six, the home screen. Thirty-two hundred minus nine hundred rent minus two hundred savings is a twenty-one hundred dollar free budget, at a hundred percent health, Happy. Every number here comes straight from my month summary view in SQL. The app doesn't do any of the health math.
 
 ## 10 · TC-07 · Expense entry rejects bad input
@@ -136,7 +137,7 @@ flow: 12-expense-saved.yaml
 **Before** (quick)
 > Cancel, then save again and log it.
 
-**After** (point at the health bar, then the `insert into "expenses"` line in Metro)
+**After** (point at the health bar, then the yellow `insert into "expenses"` line in the terminal)
 > Health dropped to ninety-seven point six percent, which is twenty-one hundred minus fifty, over twenty-one hundred. In the log, the insert doesn't send the month at all. The database generates it from the timestamp, so the two can never disagree.
 
 ## 13 · TC-08 · Emergencies don't make the penguin faint
@@ -182,7 +183,7 @@ flow: 17-history.yaml
 **Before** (steady)
 > T C eleven is history and tokens.
 
-**After** (point at the totals, then September and August)
+**After** (point at the totals, then September and August, then scroll the terminal up to the yellow query with `OVER (PARTITION BY …)` in it)
 > Current streak two, two tokens. September fainted and reset her streak to zero. August was her third healthy month in a row, so it earned the three token bonus. These match the answer key from Check-in 2 exactly.
 > Streaks need window functions, and Drizzle's query builder can't write those. So this is my Check-in 2 SQL running through Drizzle's sql tag, with the user and the month still bound as parameters.
 
