@@ -1,19 +1,21 @@
-import { count } from 'drizzle-orm';
+import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { db } from '@/db/client';
-import { shopItems } from '@/db/schema';
+import { Button } from '@/components/Form';
+import { useSession } from '@/lib/session';
 
 export default function Home() {
-  const [row] = db.select({ n: count() }).from(shopItems).all();
+  const { user, setUser } = useSession();
+  if (!user) return <Redirect href="/log-in" />;
 
   return (
     <View style={styles.center}>
-      <Text>Database ready: {row.n} shop items</Text>
+      <Text>Hi {user.username}</Text>
+      <Button title="Log out" onPress={() => setUser(null)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
 });

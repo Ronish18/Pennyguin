@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import migrations from '../../drizzle/migrations';
 import { db } from '@/db/client';
+import { SessionProvider } from '@/lib/session';
 
 export default function RootLayout() {
   const { success, error } = useMigrations(db, migrations);
@@ -18,10 +19,14 @@ export default function RootLayout() {
   }
 
   return (
-    <>
-      <Stack />
+    <SessionProvider>
+      <Stack>
+        <Stack.Screen name="index" options={{ title: 'Pennyguin' }} />
+        <Stack.Screen name="log-in" options={{ title: 'Welcome back' }} />
+        <Stack.Screen name="sign-up" options={{ title: 'Create account' }} />
+      </Stack>
       <StatusBar style="auto" />
-    </>
+    </SessionProvider>
   );
 }
 
