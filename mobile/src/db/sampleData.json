@@ -1,0 +1,370 @@
+[
+  {
+    "email": "maya@example.com",
+    "username": "maya_k",
+    "penguin": {
+      "name": "Pebble",
+      "color": "Blue"
+    },
+    "months": [
+      {
+        "month": "2026-06",
+        "income": 3200.0,
+        "savingsGoal": 200.0
+      },
+      {
+        "month": "2026-07",
+        "income": 3200.0,
+        "savingsGoal": 200.0
+      },
+      {
+        "month": "2026-08",
+        "income": 3200.0,
+        "savingsGoal": 200.0
+      },
+      {
+        "month": "2026-09",
+        "income": 3200.0,
+        "savingsGoal": 300.0
+      },
+      {
+        "month": "2026-10",
+        "income": 3400.0,
+        "savingsGoal": 300.0
+      },
+      {
+        "month": "2026-11",
+        "income": 3400.0,
+        "savingsGoal": 300.0
+      }
+    ],
+    "bills": [
+      {
+        "name": "Rent",
+        "amounts": [
+          {
+            "month": "2026-06",
+            "amount": 1400.0
+          },
+          {
+            "month": "2026-10",
+            "amount": 1450.0
+          }
+        ]
+      },
+      {
+        "name": "Electric",
+        "amounts": [
+          {
+            "month": "2026-06",
+            "amount": 120.0
+          }
+        ]
+      },
+      {
+        "name": "Phone",
+        "amounts": [
+          {
+            "month": "2026-06",
+            "amount": 65.0
+          }
+        ]
+      },
+      {
+        "name": "Car Insurance",
+        "amounts": [
+          {
+            "month": "2026-06",
+            "amount": 140.0
+          }
+        ]
+      },
+      {
+        "name": "Netflix",
+        "amounts": [
+          {
+            "month": "2026-06",
+            "amount": 16.0
+          }
+        ]
+      },
+      {
+        "name": "Spotify",
+        "amounts": [
+          {
+            "month": "2026-08",
+            "amount": 12.0
+          }
+        ]
+      }
+    ],
+    "expenses": [
+      {
+        "loggedAt": "2026-06-02 17:48",
+        "amount": 85.2,
+        "merchant": "Dillons"
+      },
+      {
+        "loggedAt": "2026-06-07 12:15",
+        "amount": 13.75,
+        "merchant": "Chipotle"
+      },
+      {
+        "loggedAt": "2026-06-12 08:02",
+        "amount": 46.5,
+        "merchant": "QuikTrip"
+      },
+      {
+        "loggedAt": "2026-06-20 15:31",
+        "amount": 142.3,
+        "merchant": "Target"
+      },
+      {
+        "loggedAt": "2026-07-01 18:20",
+        "amount": 96.4,
+        "merchant": "Walmart"
+      },
+      {
+        "loggedAt": "2026-07-09 19:44",
+        "amount": 58.6,
+        "merchant": "Olive Garden"
+      },
+      {
+        "loggedAt": "2026-07-15 14:07",
+        "amount": 389.99,
+        "merchant": "Best Buy"
+      },
+      {
+        "loggedAt": "2026-07-22 07:55",
+        "amount": 52.0,
+        "merchant": "QuikTrip"
+      },
+      {
+        "loggedAt": "2026-07-29 17:12",
+        "amount": 71.3,
+        "merchant": "Dillons"
+      },
+      {
+        "loggedAt": "2026-08-03 18:05",
+        "amount": 62.4,
+        "merchant": "Dillons"
+      },
+      {
+        "loggedAt": "2026-08-05 12:40",
+        "amount": 14.25,
+        "merchant": "Chipotle"
+      },
+      {
+        "loggedAt": "2026-08-09 08:18",
+        "amount": 48.0,
+        "merchant": "QuikTrip"
+      },
+      {
+        "loggedAt": "2026-08-15 21:30",
+        "amount": 120.0,
+        "merchant": "Concert Tickets"
+      },
+      {
+        "loggedAt": "2026-08-21 16:22",
+        "amount": 210.0,
+        "merchant": "Target"
+      },
+      {
+        "loggedAt": "2026-08-26 18:47",
+        "amount": 92.35,
+        "merchant": "Walmart"
+      },
+      {
+        "loggedAt": "2026-09-02 17:36",
+        "amount": 75.1,
+        "merchant": "Dillons"
+      },
+      {
+        "loggedAt": "2026-09-06 12:28",
+        "amount": 22.8,
+        "merchant": "Chipotle"
+      },
+      {
+        "loggedAt": "2026-09-12 19:51",
+        "amount": 54.3,
+        "merchant": "Olive Garden"
+      },
+      {
+        "loggedAt": "2026-09-18 07:49",
+        "amount": 41.0,
+        "merchant": "QuikTrip"
+      },
+      {
+        "loggedAt": "2026-09-20 13:10",
+        "amount": 899.0,
+        "merchant": "Apple Store"
+      },
+      {
+        "loggedAt": "2026-09-25 12:03",
+        "amount": 18.4,
+        "merchant": "Chipotle"
+      },
+      {
+        "loggedAt": "2026-09-28 18:26",
+        "amount": 64.75,
+        "merchant": "Dillons"
+      },
+      {
+        "loggedAt": "2026-10-01 18:14",
+        "amount": 88.65,
+        "merchant": "Walmart"
+      },
+      {
+        "loggedAt": "2026-10-02 08:37",
+        "amount": 9.5,
+        "merchant": "Starbucks"
+      },
+      {
+        "loggedAt": "2026-10-03 20:15",
+        "amount": 35.0,
+        "merchant": "Movie Theater"
+      },
+      {
+        "loggedAt": "2026-10-14 19:22",
+        "amount": 61.8,
+        "merchant": "Olive Garden"
+      },
+      {
+        "loggedAt": "2026-10-19 15:45",
+        "amount": 118.45,
+        "merchant": "Target"
+      },
+      {
+        "loggedAt": "2026-10-27 17:58",
+        "amount": 79.9,
+        "merchant": "Target"
+      },
+      {
+        "loggedAt": "2026-11-01 18:33",
+        "amount": 82.15,
+        "merchant": "Walmart"
+      },
+      {
+        "loggedAt": "2026-11-04 08:41",
+        "amount": 7.85,
+        "merchant": "Starbucks"
+      },
+      {
+        "loggedAt": "2026-11-07 07:59",
+        "amount": 47.3,
+        "merchant": "QuikTrip"
+      }
+    ],
+    "emergencies": [
+      {
+        "loggedAt": "2026-08-11 16:40",
+        "amount": 180.0,
+        "description": "Flat tire"
+      },
+      {
+        "loggedAt": "2026-08-24 10:15",
+        "amount": 520.0,
+        "description": "Vet visit"
+      }
+    ],
+    "purchases": [
+      {
+        "item": "Beanie",
+        "purchasedAt": "2026-08-03 19:10"
+      },
+      {
+        "item": "Sunglasses",
+        "purchasedAt": "2026-09-05 20:02"
+      },
+      {
+        "item": "Bow Tie",
+        "purchasedAt": "2026-11-02 21:15"
+      }
+    ],
+    "equipped": [
+      "Sunglasses",
+      "Beanie"
+    ]
+  },
+  {
+    "email": "devon@example.com",
+    "username": "devon_p",
+    "penguin": {
+      "name": "Waddles",
+      "color": "Yellow"
+    },
+    "months": [
+      {
+        "month": "2026-10",
+        "income": 2600.0,
+        "savingsGoal": 150.0
+      },
+      {
+        "month": "2026-11",
+        "income": 2600.0,
+        "savingsGoal": 150.0
+      }
+    ],
+    "bills": [
+      {
+        "name": "Rent",
+        "amounts": [
+          {
+            "month": "2026-10",
+            "amount": 1100.0
+          }
+        ]
+      },
+      {
+        "name": "Phone",
+        "amounts": [
+          {
+            "month": "2026-10",
+            "amount": 50.0
+          }
+        ]
+      },
+      {
+        "name": "Gym",
+        "amounts": [
+          {
+            "month": "2026-10",
+            "amount": 30.0
+          }
+        ]
+      }
+    ],
+    "expenses": [
+      {
+        "loggedAt": "2026-10-03 11:20",
+        "amount": 64.1,
+        "merchant": "Aldi"
+      },
+      {
+        "loggedAt": "2026-10-12 12:47",
+        "amount": 22.45,
+        "merchant": "Panera"
+      },
+      {
+        "loggedAt": "2026-10-25 19:05",
+        "amount": 35.0,
+        "merchant": "Escape Room"
+      },
+      {
+        "loggedAt": "2026-11-06 10:52",
+        "amount": 58.9,
+        "merchant": "Aldi"
+      }
+    ],
+    "emergencies": [],
+    "purchases": [
+      {
+        "item": "Bow Tie",
+        "purchasedAt": "2026-11-03 18:30"
+      }
+    ],
+    "equipped": [
+      "Bow Tie"
+    ]
+  }
+]

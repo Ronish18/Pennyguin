@@ -1,0 +1,19 @@
+# Loads the sample accounts from db/seed.sql if they aren't there yet, then
+# logs in as Maya.
+appId: host.exp.Exponent
+---
+- runFlow: open-app.yaml
+- tapOn:
+    text: "Load sample accounts \\(dev only\\)"
+    optional: true
+- tapOn:
+    text: "OK"
+    optional: true
+- tapOn: { text: "Email or username", index: 1 }
+- inputText: maya_k
+- tapOn: { text: "Password", index: 1 }
+- inputText: penguin123
+- tapOn: "Log in"
+- tapOn:
+    text: "Not Now"
+    optional: true
