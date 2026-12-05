@@ -1,0 +1,19 @@
+# TC-06: a new month starts at full health. Free budget comes from the
+# month_summary view: $3200 income - $1400 rent - $300 savings = $1500.
+appId: host.exp.Exponent
+---
+- runFlow: common/open-app.yaml
+- evalScript: ${output.user = 'tc06_' + Date.now().toString().slice(-6)}
+- tapOn: "New here? Create an account"
+- runFlow:
+    file: common/sign-up.yaml
+    env:
+      USER: ${output.user}
+- runFlow: common/penguin.yaml
+- runFlow: common/month.yaml
+- assertVisible: "Pebble"
+- assertVisible: "Health 100.0% · Happy"
+- assertVisible: "Free budget: \\$1500\\.00"
+- assertVisible: "Left to spend: \\$1500\\.00"
+- assertVisible: "Spent: \\$0\\.00"
+- assertVisible: "Emergencies: \\$0\\.00 \\(0\\)"
