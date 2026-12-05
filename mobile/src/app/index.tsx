@@ -1,26 +1,72 @@
 import { Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Button } from '@/components/Form';
+import { Button, Screen } from '@/components/Form';
+import { HealthBar } from '@/components/HealthBar';
 import { ensureMonth } from '@/db/months';
 import { getPenguin } from '@/db/penguins';
+import { getMonthSummary } from '@/db/summary';
 import { currentMonth } from '@/lib/month';
+import { swatch } from '@/lib/penguinColors';
 import { useSession } from '@/lib/session';
+
+const money = (n: number) => `$${n.toFixed(2)}`;
 
 export default function Home() {
   const { user, setUser } = useSession();
   if (!user) return <Redirect href="/log-in" />;
-  if (!getPenguin(user.userId)) return <Redirect href="/penguin-setup" />;
-  if (!ensureMonth(user.userId, currentMonth())) return <Redirect href="/month-setup" />;
+  const penguin = getPenguin(user.userId);
+  if (!penguin) return <Redirect href="/penguin-setup" />;
+  const month = currentMonth();
+  if (!ensureMonth(user.userId, month)) return <Redirect href="/month-setup" />;
+  const summary = getMonthSummary(user.userId, month);
+  if (!summary) return null;
+
+  const left = summary.freeBudget - summary.regularSpent - summary.emergencySpent;
 
   return (
-    <View style={styles.center}>
-      <Text>Hi {user.username}</Text>
+    <Screen>
+      <Text style={styles.greeting}>Hi {user.username}</Text>
+      <View style={styles.penguin}>
+        <View style={[styles.body, { backgroundColor: swatch(penguin.colorName) }]}>
+          <Text style={styles.face}>{summary.fainted ? 'x_x' : '•ᴗ•'}</Text>
+        </View>
+        <Text style={styles.name}>{penguin.penguinName}</Text>
+        {summary.fainted ? <Text style={styles.fainted}>{penguin.penguinName} fainted this month.</Text> : null}
+      </View>
+
+      <HealthBar healthPct={summary.healthPct} mood={summary.mood} />
+
+      <View style={styles.stats}>
+        <Stat label="Left to spend" value={money(Math.max(0, left))} />
+        <Stat label="Free budget" value={money(summary.freeBudget)} />
+        <Stat label="Spent" value={money(summary.regularSpent)} />
+        <Stat label="Emergencies" value={`${money(summary.emergencySpent)} (${summary.emergencyCount})`} />
+      </View>
+
       <Button title="Log out" onPress={() => setUser(null)} />
+    </Screen>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
+      <Text style={styles.statLabel}>{label}</Text>
+      <Text style={styles.statValue}>{value}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
+  greeting: { color: '#6b7280', textAlign: 'center' },
+  penguin: { alignItems: 'center', marginVertical: 20 },
+  body: { width: 120, height: 140, borderRadius: 60, alignItems: 'center', justifyContent: 'center' },
+  face: { fontSize: 28, color: '#111' },
+  name: { fontSize: 22, fontWeight: '700', marginTop: 8 },
+  fainted: { color: '#6b7280', marginTop: 4 },
+  stats: { flexDirection: 'row', flexWrap: 'wrap', marginVertical: 20, rowGap: 12 },
+  stat: { width: '50%' },
+  statLabel: { color: '#6b7280' },
+  statValue: { fontSize: 18, fontWeight: '600' },
 });
