@@ -1,0 +1,11 @@
+# TC-10: Maya's last month in the sample data is 2026-11. Opening the app in
+# 2026-12 creates the new month from November's income ($3400) and savings
+# goal ($300), and her bills carry over through effective_month ($1803), so
+# December starts at a $1297 free budget and full health.
+# Expected values assume the current month is 2026-12.
+appId: host.exp.Exponent
+---
+- runFlow: common/log-in-maya.yaml
+- assertVisible: "Pebble"
+- assertVisible: "Free budget: \\$1297\\.00"
+- assertVisible: "Health 100.0% · Happy"

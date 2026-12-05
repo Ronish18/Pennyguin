@@ -15,8 +15,12 @@ async function hashPassword(password: string, salt: string) {
   return `${salt}:${hash}`;
 }
 
+export function hashNewPassword(password: string) {
+  return hashPassword(password, toHex(Crypto.getRandomBytes(16)));
+}
+
 export async function createUser(email: string, username: string, password: string) {
-  const passwordHash = await hashPassword(password, toHex(Crypto.getRandomBytes(16)));
+  const passwordHash = await hashNewPassword(password);
   return db
     .insert(users)
     .values({ email, username, passwordHash })
