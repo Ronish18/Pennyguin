@@ -11,6 +11,7 @@ appId: host.exp.Exponent
     env:
       USER: ${output.user}
 - runFlow: common/penguin.yaml
+- runFlow: common/month.yaml
 - tapOn: "Log out"
 - tapOn: "New here? Create an account"
 - tapOn: { text: "Email", index: 1 }

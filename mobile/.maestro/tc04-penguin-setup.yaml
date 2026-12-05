@@ -18,4 +18,4 @@ appId: host.exp.Exponent
 - tapOn: { text: "Penguin name", index: 1 }
 - eraseText
 - runFlow: common/penguin.yaml
-- assertVisible: "Hi ${output.user}"
+- assertVisible: "Set up this month"

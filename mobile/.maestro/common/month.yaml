@@ -1,0 +1,22 @@
+# Sets up the current month: $3200 income, $300 savings, $1400 rent, which
+# leaves a $1500 free budget. Run it from month setup.
+appId: host.exp.Exponent
+---
+- scrollUntilVisible:
+    element: "Monthly income"
+    direction: UP
+- tapOn: { text: "Monthly income", index: 1 }
+- inputText: "3200"
+- pressKey: Enter
+- tapOn: { text: "Savings goal", index: 1 }
+- inputText: "300"
+- pressKey: Enter
+- tapOn: { text: "Bill 1 name", index: 1 }
+- inputText: Rent
+- pressKey: Enter
+- tapOn: { text: "Bill 1 amount", index: 1 }
+- inputText: "1400"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"

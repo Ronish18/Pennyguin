@@ -21,6 +21,12 @@ export function Field({ label, error, ...input }: FieldProps) {
   );
 }
 
+// The iOS decimal pad has no return key, so money fields use the
+// numbers-and-punctuation keyboard, which has one.
+export function MoneyField(props: FieldProps) {
+  return <Field keyboardType="numbers-and-punctuation" returnKeyType="done" placeholder="0.00" {...props} />;
+}
+
 type ButtonProps = { title: string; onPress: () => void; disabled?: boolean };
 
 export function Button({ title, onPress, disabled }: ButtonProps) {
@@ -49,6 +55,7 @@ export function Screen({ children }: { children: ReactNode }) {
       contentContainerStyle={styles.screenContent}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
     >
       {children}
     </ScrollView>
