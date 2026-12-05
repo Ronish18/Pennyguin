@@ -135,7 +135,7 @@ The 13 test cases are in [test-cases.md](test-cases.md). Each one says what is c
 
 The Maestro flows tap through the real app in the iOS simulator, the same way the Android tutorial records and replays tests. Each flow signs up its own user, so the flows don't depend on each other. TC-10 to TC-13 use Maya and Devon from `db/seed.sql`, loaded through a dev-only link on the log in screen. Because of that, TC-11 can check the app against the same answer key I calculated by hand in Check-in 2.
 
-The demo video follows the test cases in order. `npm run demo` resets the app, starts Metro and runs each segment's Maestro flow when I press Enter. It prints my narration from [demo-script.md](demo-script.md) and the app's SQL log in the same terminal. The flows are in `mobile/.maestro/demo/`.
+The demo video follows the test cases in order. `npm run demo` resets the app, starts Metro and runs each segment's Maestro flow when I press Enter. The terminal shows each segment's title and the app's SQL log. I read the narration from [demo-script.md](demo-script.md) in a separate window. The flows are in `mobile/.maestro/demo/`.
 
 ## 5. Overcoming abstraction roadblocks
 

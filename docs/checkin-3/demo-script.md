@@ -8,17 +8,19 @@ cd mobile && npm run demo
 
 ## How it works
 
-The runner resets the database, starts Metro in the background, and loads the sample accounts. From then on, the app's SQL log prints in the same terminal as your cues, in yellow, so it's in the recording next to the Simulator. Then it asks you to start recording. After that, every segment below runs the same way:
+The runner resets the database, starts Metro in the background, and loads the sample accounts. Then it asks you to start recording. The terminal only shows each segment's title, the Enter prompts and the app's SQL log in yellow, so your lines stay in this file. Keep it open in a separate window outside the recording. Every segment below runs the same way:
 
-1. The runner prints **Before**. Say it while the app sits still, then press **Enter**.
+1. The terminal shows the segment title. Say the **Before** lines while the app sits still, then press **Enter**.
 2. Maestro taps and types in the simulator, and stops on the result.
-3. The runner prints **After**. Point at what it names and say it, then press **Enter** for the next segment.
+3. Say the **After** lines, pointing at what they name, then press **Enter** for the next segment.
+
+Segments with `flow: none` (the intro, the roadblock and the wrap-up) don't run anything. Say both parts, then press Enter.
 
 Nothing happens until you press Enter, so take your time. If you stumble, pause, take a breath and say the sentence again. You can cut that out later, or just leave it.
 
 ## Setting up the recording
 
-- **Layout:** Simulator on the left, the runner's terminal on the right. Keep this script (or your editor) in a separate window outside the recorded area. The terminal shows the prompts too, so try not to read from it on camera; glance at the bold line, then look back at the Simulator.
+- **Layout:** Simulator on the left, the runner's terminal on the right, both inside the recorded area. Keep this script in a separate window outside it.
 - **Record:** QuickTime → File → New Screen Recording → Options → Microphone: your mic → drag to select just the Simulator + terminal area → Record.
 - **Voice:** talk a little slower than feels natural. Say each test case ID clearly ("T C oh-one"), because the professor will be checking them off.
 - **Pointing:** move the mouse to whatever you're talking about. The cursor shows up in the recording, so it's your pointer.

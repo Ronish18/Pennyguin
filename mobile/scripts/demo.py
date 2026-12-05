@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Runs the check-in 3 demo video: resets the app, starts Metro, then walks
 through docs/checkin-3/demo-script.md one segment at a time. Each segment
-prints what to say, waits for Enter, runs its Maestro flow in the simulator,
-then prints what to point at. The app's SQL log prints in this same terminal.
+waits for Enter, runs its Maestro flow in the simulator,
+then waits again before the next one. The lines to say stay in
+demo-script.md; this terminal only shows segment titles, Enter prompts and
+the app's SQL log.
 
     npm run demo                  # the real recording
     npm run demo -- --auto --yes  # dry run with no pauses, to check it works
@@ -40,33 +42,17 @@ def parse_segments():
         flow = re.search(r"^flow: (.+)$", block, re.M)
         if not flow:
             continue  # "How it works" and other non-segment sections
-        before, _, after = block.partition("**After**")
         segments.append(
             {
                 "number": int(title.split(" ")[0]),
                 "title": title,
                 "flow": None if flow.group(1).strip() == "none" else flow.group(1).strip(),
-                "before": cue(before.split("**Before**", 1)[1]),
-                "after": cue(after),
             }
         )
     return segments
 
 
-def cue(text):
-    how = re.match(r"\s*\((.*?)\)", text, re.S)
-    lines = [line[2:] for line in text.splitlines() if line.startswith("> ")]
-    return {"how": how.group(1) if how else "", "say": lines}
-
-
-def show(label, part):
-    if part["how"]:
-        print(f"{DIM}{label}: {part['how']}{RESET}")
-    for line in part["say"]:
-        print(f"{BOLD}  “{line}”{RESET}" if not line.startswith("(") else f"{DIM}  {line}{RESET}")
-
-
-def wait(args, prompt="Press Enter when you've said it"):
+def wait(args, prompt="Press Enter for the next part"):
     if args.auto:
         time.sleep(0.5)
     else:
@@ -206,14 +192,9 @@ def main():
         if segment["number"] < args.start:
             continue
         print(f"\n{CYAN}{'─' * 70}\n{segment['title']}{RESET}")
-        show("SAY", segment["before"])
         if segment["flow"]:
             wait(args, "Press Enter to run it")
             run_flow(segment["flow"], args)
-            print()
-            show("THEN SAY", segment["after"])
-        else:
-            show("THEN", segment["after"])
         wait(args)
 
     print(f"\n{GREEN}All done. Stop the recording.{RESET}")

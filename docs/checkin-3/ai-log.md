@@ -179,9 +179,9 @@ I used Claude Code in the terminal for this check-in. Each entry has the prompt,
 
 **What I learned and checked**
 
-- The runner reads the narration from `demo-script.md`, so the script I rehearse from and the prompts I read while recording are the same text.
+- The runner reads the segment list (titles and flows) from `demo-script.md`, so the script and the runner can't get out of sync.
 - Each `maestro test` run is its own session, and the app ended up in the background between runs. Starting each demo flow with `launchApp` and `stopApp: false` brings it back without restarting, so the logged-in state carries over.
 - Because the demo uses one account for TC-07 to TC-09, the numbers differ from the separate test flows: a $2100 free budget, 97.6% after $50, 2.4% Exhausted after the emergency, then Fainted. I checked each one against the view's formula, and the flows assert them.
 - `npm run demo -- --auto --yes` ran all 21 segments end to end on the iOS 26.4 simulator, including the database reset.
 - Follow-up prompt: "have everything in one terminal, I have the terminal open in a separate window from the code so i still have my script separate". Metro now runs in the background and writes to a log file, and the runner prints the app's `LOG`/`WARN`/`ERROR` lines in the same terminal as the cues. Because Metro writes to a file instead of the runner's output, it keeps running if the runner stops, so `--from N` still works.
-
+- Follow-up prompt: "I like th added enter breaks to let me talk but I do not like that it shows my script remove that". The runner now only shows segment titles, Enter prompts and the SQL log. The narration stays in `demo-script.md`.
