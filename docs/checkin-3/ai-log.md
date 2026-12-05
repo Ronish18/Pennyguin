@@ -1,6 +1,6 @@
 # Check-in 3: AI Usage Log
 
-I used Claude Code in the terminal for this check-in. Each entry has the prompt, the files it changed, and what I decided or checked myself. Sessions 1–3 and 6 quote my prompts word for word. Sessions 4 and 5 began from a detailed prompt that I drafted with Claude Code and reviewed before any code was written. In session 6 I gave a short prompt, and Claude Code laid out the plan quoted there. I review every PR before merging it.
+I used Claude Code in the terminal for this check-in. Each entry has the prompt, the files it changed, and what I decided or checked myself. Sessions 1–3, 6 and 7 quote my prompts word for word. Sessions 4 and 5 began from a detailed prompt that I drafted with Claude Code and reviewed before any code was written. In session 6 I gave a short prompt, and Claude Code laid out the plan quoted there. I review every PR before merging it.
 
 ---
 
@@ -152,7 +152,7 @@ I used Claude Code in the terminal for this check-in. Each entry has the prompt,
 | #14 Add dev-only sample accounts | `mobile/src/db/sample.ts`, `mobile/src/db/sampleData.json`, `mobile/src/db/accounts.ts`, `mobile/src/app/log-in.tsx`, `mobile/.maestro/common/log-in-maya.yaml`, `mobile/.maestro/tc10-new-month-carry-over.yaml`, `docs/checkin-3/test-cases.md` |
 | #15 Add history with streaks and tokens | `mobile/src/db/history.ts`, `mobile/src/app/history.tsx`, `mobile/src/app/index.tsx`, `mobile/src/app/_layout.tsx`, `mobile/.maestro/tc11-history-tokens.yaml`, `docs/checkin-3/test-cases.md` |
 | #16 Add the shop | `mobile/src/db/shop.ts`, `mobile/src/app/shop.tsx`, `mobile/src/app/index.tsx`, `mobile/src/app/_layout.tsx`, `mobile/.maestro/common/log-in-sample.yaml` (renamed from `log-in-maya.yaml`), `mobile/.maestro/tc10-new-month-carry-over.yaml`, `mobile/.maestro/tc11-history-tokens.yaml`, `mobile/.maestro/tc12-shop-wear.yaml`, `mobile/.maestro/tc13-shop-buy.yaml`, `mobile/.maestro/README.md`, `docs/checkin-3/test-cases.md` |
-| #17 Check-in 3 write-up | `docs/checkin-3/checkin-3.md`, `docs/checkin-3/demo-script.md`, `docs/checkin-3/ai-log.md`, `README.md` |
+| #17 Check-in 3 write-up | `docs/checkin-3/checkin-3.md`, `docs/checkin-3/ai-log.md`, `README.md` |
 
 **What I learned and checked**
 
@@ -162,4 +162,22 @@ I used Claude Code in the terminal for this check-in. Each entry has the prompt,
 - I ran `EXPLAIN QUERY PLAN` on the `.get()` query from session 5. The plan is the same with or without `LIMIT 1` (an index search on `(user_id, month)`), so the cost of the missing limit is the extra rows returned, not a worse plan. The write-up says it at that size.
 - The token balance can't be checked by a constraint, so `buyItem` checks it inside the same transaction as the insert.
 - TC-01 to TC-12 pass in one run (9m 32s). TC-13 passes on freshly loaded sample accounts.
+
+---
+
+## Session 7: Preparing the demo video and merging
+
+**Prompts**
+
+> can you create a script and test it that does everything for the full video (option 1 narrated) and make the script more indepth with what to say when and how to say it so then I can run one command and start the video also knowing exactly what to say
+>
+> can you merge everything that we need for checkin 3, do not merge things like the script and ensure all code and writing sounds like me
+
+**Files changed:** `docs/checkin-3/checkin-3.md`, `docs/checkin-3/ai-log.md` (the script came out of #17)
+
+**What happened**
+
+- Claude Code wrote a narration outline and a helper that resets the app and runs the demo Maestro flows one segment at a time while I talk. I used them to record the video. They're study aids, not part of the app, so I kept them out of the repo (PR #18, not merged).
+- Before merging I had Claude Code check the docs and code comments for anything that didn't sound like me, and I simplified a few sentences in `checkin-3.md`. No code changed.
+- Merged #2–#17 into `main` in order.
 

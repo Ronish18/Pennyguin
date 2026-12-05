@@ -6,7 +6,6 @@
 | --- | --- |
 | This document | Architecture, the ORM layer, front-end validation, testing, and the abstraction roadblocks |
 | [test-cases.md](test-cases.md) | The 13 required test cases. The demo video follows them in order |
-| [demo-script.md](demo-script.md) | What to show and say in the ~5 minute demo video |
 | [ai-log.md](ai-log.md) | Every Claude Code session: prompt, files changed, what I checked |
 | [mobile/](../../mobile) | The Expo app (iOS, React Native, SDK 58) |
 | [mobile/.maestro/](../../mobile/.maestro) | Automated UI tests, one flow per test case |
@@ -43,7 +42,7 @@ flowchart TD
     DB -- "constraint error" --> DRV --> ORM -- "DrizzleQueryError" --> E --> UI
 ```
 
-There are three layers, and each one has a single job:
+The app has three layers:
 
 1. **Screens** collect input and show results. They never contain SQL or business rules.
 2. **Data access** (`src/db/*.ts`) has one function per thing the app does (`createUser`, `createFirstMonth`, `addExpense`, `buyItem`, …). Each one is a Drizzle query, or raw SQL through Drizzle where the query builder isn't enough.
@@ -135,13 +134,13 @@ The 13 test cases are in [test-cases.md](test-cases.md). Each one says what is c
 
 The Maestro flows tap through the real app in the iOS simulator, the same way the Android tutorial records and replays tests. Each flow signs up its own user, so the flows don't depend on each other. TC-10 to TC-13 use Maya and Devon from `db/seed.sql`, loaded through a dev-only link on the log in screen. Because of that, TC-11 can check the app against the same answer key I calculated by hand in Check-in 2.
 
-The demo video follows the test cases in order. See [demo-script.md](demo-script.md).
+The demo video follows the test cases in order.
 
 ## 5. Overcoming abstraction roadblocks
 
 ### 5.1 Main roadblock: Drizzle hid the database error
 
-**What happened.** I wrote `dbErrors.ts` so that a duplicate sign up would show "That email is already registered." The plan was to match the SQLite message, `UNIQUE constraint failed: users.email`, against `error.message`. But Drizzle never passes the SQLite error through as-is. It wraps every failed query in its own error class, and the message is completely different.
+**What happened.** I wanted a duplicate sign up to show "That email is already registered." My plan was to check `error.message` for SQLite's `UNIQUE constraint failed: users.email`. That doesn't work, because Drizzle wraps every failed query in its own error class with a different message.
 
 **How I got under the abstraction.**
 
@@ -176,7 +175,7 @@ The demo video follows the test cases in order. See [demo-script.md](demo-script
    WARN  Sign up failed: Error code 19: UNIQUE constraint failed: users.email
    ```
 
-**Why it mattered.** There were two problems, not one:
+**Why it mattered.** This caused two problems:
 
 - **The cause was hidden.** Matching on `error.message` would never find "UNIQUE constraint failed", so every database error would fall through to "Something went wrong."
 - **The message leaks data.** The message includes `params`. For sign up those are the email, the username and the password hash. Showing `error.message` to the user, or sending it to a log, would expose the hash.
@@ -193,7 +192,7 @@ export function rootCause(error: unknown): string {
 
 Screens only ever show `friendlyDbError(err)` and only log `rootCause(err)`. The logger also hides params on any query that touches `password_hash`. TC-02 now shows "That email is already registered." on the simulator.
 
-**What I took from it.** An ORM's error isn't the database's error. To know what actually failed, I had to read both the SQL being sent (the logger) and the library code wrapping the response (the source). It was the same with every abstraction in this project: what fixed things was going one layer down and checking.
+**What I learned.** Drizzle's error isn't SQLite's error. To find out what actually failed I had to look at the SQL going in (the logger) and the code wrapping what came back (the library source). Most of the other problems in this check-in got solved the same way.
 
 ### 5.2 Drizzle's `.get()` doesn't add `LIMIT 1`
 
