@@ -28,6 +28,7 @@ export default function RootLayout() {
         <Stack.Screen name="month-setup" options={{ title: 'Set up this month' }} />
         <Stack.Screen name="log-spending" options={{ presentation: 'modal' }} />
         <Stack.Screen name="history" options={{ title: 'History' }} />
+        <Stack.Screen name="shop" options={{ title: 'Shop' }} />
       </Stack>
       <StatusBar style="auto" />
     </SessionProvider>

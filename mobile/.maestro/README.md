@@ -11,3 +11,11 @@ maestro test .maestro/tc*.yaml # in another, from mobile/
 ```
 
 Each flow signs up a new user with a timestamped name, so they can run in any order against the same database. `common/` holds shared steps.
+
+TC-10 to TC-13 use the sample accounts (Maya and Devon from `db/seed.sql`), and the flows load them if needed. TC-10 and TC-11 expect the current month to be 2026-12. TC-13 buys an item, which can't be undone, so it only passes on freshly loaded sample accounts. To start over, stop the app and delete the database. The app recreates it on the next launch:
+
+```sh
+xcrun simctl terminate booted host.exp.Exponent
+rm "$(xcrun simctl get_app_container booted host.exp.Exponent data)"/Documents/ExponentExperienceData/@anonymous/pennyguin-*/SQLite/pennyguin.db*
+```
+
