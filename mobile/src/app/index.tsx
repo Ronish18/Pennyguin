@@ -52,6 +52,9 @@ export default function Home() {
 
       <Button title="Log expense" onPress={() => router.push('/log-spending?kind=expense')} />
       <Button title="Log emergency" onPress={() => router.push('/log-spending?kind=emergency')} />
+      <Text style={styles.link} onPress={() => router.push('/history')} accessibilityRole="button">
+        History and tokens
+      </Text>
       <Text style={styles.logOut} onPress={() => setUser(null)} accessibilityRole="button">
         Log out
       </Text>
@@ -79,5 +82,6 @@ const styles = StyleSheet.create({
   stat: { width: '50%' },
   statLabel: { color: '#6b7280' },
   statValue: { fontSize: 18, fontWeight: '600' },
+  link: { color: '#2563eb', textAlign: 'center', marginTop: 20, fontSize: 16 },
   logOut: { color: '#6b7280', textAlign: 'center', marginTop: 20 },
 });
