@@ -1,0 +1,22 @@
+# TC-05: a second bill with the same name in a different case.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element: "+ Add another bill"
+- tapOn: "+ Add another bill"
+- tapOn: { text: "Bill 2 name", index: 1 }
+- inputText: rent
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Bill 2 amount"
+- tapOn: { text: "Bill 2 amount", index: 1 }
+- inputText: "50"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- assertVisible: "You already have a bill called rent."

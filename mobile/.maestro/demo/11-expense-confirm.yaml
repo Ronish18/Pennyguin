@@ -1,0 +1,17 @@
+# TC-07: a valid $50 expense stops at the "Are you sure?" prompt.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: { text: "Amount", index: 1 }
+- eraseText
+- inputText: "50"
+- pressKey: Enter
+- tapOn: { text: "Merchant", index: 1 }
+- eraseText
+- inputText: Dillons
+- pressKey: Enter
+- tapOn: "Save expense"
+- assertVisible: "Are you sure?"

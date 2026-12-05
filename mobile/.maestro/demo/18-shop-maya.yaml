@@ -1,0 +1,25 @@
+# TC-12: the Top Hat costs more than Maya has, then she takes off and puts
+# back her Beanie.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: "Pennyguin"
+- scrollUntilVisible:
+    element: "Shop"
+- tapOn: "Shop"
+- scrollUntilVisible:
+    element: "Buy Top Hat"
+- tapOn: "Buy Top Hat"
+- scrollUntilVisible:
+    element: "You need 5 tokens but have 2."
+    direction: UP
+- scrollUntilVisible:
+    element: "Take off Beanie"
+- tapOn: "Take off Beanie"
+- assertVisible: "Wear Beanie"
+- tapOn: "Wear Beanie"
+- tapOn: "Pennyguin"
+- assertVisible: "Wearing: Sunglasses, Beanie"

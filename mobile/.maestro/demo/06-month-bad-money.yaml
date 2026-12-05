@@ -1,0 +1,21 @@
+# TC-05: empty form, then an amount with three decimals.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: "Start the month"
+- assertVisible: "Income is required."
+- tapOn: { text: "Monthly income", index: 1 }
+- inputText: "12.345"
+- pressKey: Enter
+- tapOn: { text: "Savings goal", index: 1 }
+- inputText: "200"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- scrollUntilVisible:
+    element: "Income must be a dollar amount like 12.50."
+    direction: UP

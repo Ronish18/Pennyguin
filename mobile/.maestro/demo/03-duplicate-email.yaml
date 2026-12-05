@@ -1,0 +1,19 @@
+# TC-02: valid format, but the email already belongs to Maya.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: { text: "Email", index: 1 }
+- eraseText
+- inputText: maya@example.com
+- tapOn: { text: "Username", index: 1 }
+- eraseText
+- inputText: demo_user
+- tapOn: { text: "Password", index: 1 }
+- eraseText
+- inputText: penguin123
+- pressKey: Enter
+- tapOn: "Sign up"
+- assertVisible: "That email is already registered."

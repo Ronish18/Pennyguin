@@ -1,0 +1,40 @@
+# TC-13: Devon (1 token) can't afford the Beanie, buys the Ice Cream Cone and
+# wears it.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element: "Log out"
+- tapOn: "Log out"
+- tapOn: { text: "Email or username", index: 1 }
+- inputText: devon_p
+- tapOn: { text: "Password", index: 1 }
+- inputText: penguin123
+- pressKey: Enter
+- tapOn: "Log in"
+- tapOn:
+    text: "Not Now"
+    optional: true
+- scrollUntilVisible:
+    element: "Shop"
+- tapOn: "Shop"
+- assertVisible: "Tokens: 1"
+- scrollUntilVisible:
+    element: "Buy Beanie"
+- tapOn: "Buy Beanie"
+- scrollUntilVisible:
+    element: "You need 2 tokens but have 1."
+    direction: UP
+- scrollUntilVisible:
+    element: "Buy Ice Cream Cone"
+- tapOn: "Buy Ice Cream Cone"
+- assertVisible: "Spend 1 token on Ice Cream Cone\\?"
+- tapOn: "Buy"
+- scrollUntilVisible:
+    element: "Wear Ice Cream Cone"
+- tapOn: "Wear Ice Cream Cone"
+- tapOn: "Pennyguin"
+- assertVisible: "Wearing: Ice Cream Cone, Bow Tie"

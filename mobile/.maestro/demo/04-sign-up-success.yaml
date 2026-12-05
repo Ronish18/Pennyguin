@@ -1,0 +1,16 @@
+# TC-01 (end): a new email creates the account.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: { text: "Email", index: 1 }
+- eraseText
+- inputText: demo@example.com
+- pressKey: Enter
+- tapOn: "Sign up"
+- tapOn:
+    text: "Not Now"
+    optional: true
+- assertVisible: "Meet your penguin"

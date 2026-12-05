@@ -1,0 +1,15 @@
+# TC-04: blank name and no color, then Pebble in blue.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: "Save penguin"
+- assertVisible: "Pick a color."
+- tapOn: { text: "Penguin name", index: 1 }
+- inputText: Pebble
+- pressKey: Enter
+- tapOn: "Blue"
+- tapOn: "Save penguin"
+- assertVisible: "Set up this month"

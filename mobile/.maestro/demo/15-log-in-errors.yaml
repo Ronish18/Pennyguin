@@ -1,0 +1,19 @@
+# TC-03: log out, submit blank, then Maya's username with a wrong password.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element: "Log out"
+- tapOn: "Log out"
+- tapOn: "Log in"
+- assertVisible: "Email or username can't be blank."
+- tapOn: { text: "Email or username", index: 1 }
+- inputText: maya_k
+- tapOn: { text: "Password", index: 1 }
+- inputText: wrongpassword
+- pressKey: Enter
+- tapOn: "Log in"
+- assertVisible: "Wrong email/username or password."

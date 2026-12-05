@@ -1,0 +1,19 @@
+# TC-01: empty form, then badly formatted values.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: "New here? Create an account"
+- tapOn: "Sign up"
+- assertVisible: "Email is required."
+- tapOn: { text: "Email", index: 1 }
+- inputText: maya@
+- tapOn: { text: "Username", index: 1 }
+- inputText: "no spaces"
+- tapOn: { text: "Password", index: 1 }
+- inputText: short
+- pressKey: Enter
+- tapOn: "Sign up"
+- assertVisible: "Enter a valid email address."

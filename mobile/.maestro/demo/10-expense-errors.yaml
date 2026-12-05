@@ -1,0 +1,19 @@
+# TC-07: empty form, then $0 and a merchant that's only spaces.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: "Log expense"
+- tapOn: "Save expense"
+- assertVisible: "Amount is required."
+- tapOn: { text: "Amount", index: 1 }
+- inputText: "0"
+- pressKey: Enter
+- tapOn: { text: "Merchant", index: 1 }
+- inputText: "   "
+- pressKey: Enter
+- tapOn: "Save expense"
+- assertVisible: "Amount must be more than \\$0."
+- assertVisible: "Merchant can't be blank."

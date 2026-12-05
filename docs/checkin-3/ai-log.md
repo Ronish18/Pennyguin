@@ -1,6 +1,6 @@
 # Check-in 3: AI Usage Log
 
-I used Claude Code in the terminal for this check-in. Each entry has the prompt, the files it changed, and what I decided or checked myself. Sessions 1–3 and 6 quote my prompts word for word. Sessions 4 and 5 began from a detailed prompt that I drafted with Claude Code and reviewed before any code was written. In session 6 I gave a short prompt, and Claude Code laid out the plan quoted there. I review every PR before merging it.
+I used Claude Code in the terminal for this check-in. Each entry has the prompt, the files it changed, and what I decided or checked myself. Sessions 1–3, 6 and 7 quote my prompts word for word. Sessions 4 and 5 began from a detailed prompt that I drafted with Claude Code and reviewed before any code was written. In session 6 I gave a short prompt, and Claude Code laid out the plan quoted there. I review every PR before merging it.
 
 ---
 
@@ -162,4 +162,25 @@ I used Claude Code in the terminal for this check-in. Each entry has the prompt,
 - I ran `EXPLAIN QUERY PLAN` on the `.get()` query from session 5. The plan is the same with or without `LIMIT 1` (an index search on `(user_id, month)`), so the cost of the missing limit is the extra rows returned, not a worse plan. The write-up says it at that size.
 - The token balance can't be checked by a constraint, so `buyItem` checks it inside the same transaction as the insert.
 - TC-01 to TC-12 pass in one run (9m 32s). TC-13 passes on freshly loaded sample accounts.
+
+---
+
+## Session 7: One-command narrated demo
+
+**Prompt**
+
+> can you create a script and test it that does everything for the full video (option 1 narrated) and make the script more indepth with what to say when and how to say it so then I can run one command and start the video also knowing exactly what to say
+
+**Files changed**
+
+| PR | Files |
+| --- | --- |
+| #18 Add a one-command demo runner | `mobile/scripts/demo.py`, `mobile/package.json`, `mobile/.maestro/demo/*.yaml` (00–19), `mobile/.maestro/README.md`, `docs/checkin-3/demo-script.md`, `docs/checkin-3/checkin-3.md`, `docs/checkin-3/ai-log.md` |
+
+**What I learned and checked**
+
+- The runner reads the narration from `demo-script.md`, so the script I rehearse from and the prompts I read while recording are the same text.
+- Each `maestro test` run is its own session, and the app ended up in the background between runs. Starting each demo flow with `launchApp` and `stopApp: false` brings it back without restarting, so the logged-in state carries over.
+- Because the demo uses one account for TC-07 to TC-09, the numbers differ from the separate test flows: a $2100 free budget, 97.6% after $50, 2.4% Exhausted after the emergency, then Fainted. I checked each one against the view's formula, and the flows assert them.
+- `npm run demo -- --auto --yes` ran all 21 segments end to end on the iOS 26.4 simulator, including the database reset and opening Metro in a new Terminal window.
 

@@ -1,0 +1,14 @@
+# TC-08: a $2000 emergency. Health: (2100 - 50 - 2000) / 2100 = 2.4%, mood
+# Exhausted, but no faint because only regular spending counts.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: ../common/spend.yaml
+    env: { KIND: emergency, TEXT_LABEL: What happened, AMOUNT: "2000", WHAT: Vet visit }
+- assertVisible: "Health 2.4% · Exhausted"
+- assertVisible: "Emergencies: \\$2000\\.00 \\(1\\)"
+- assertNotVisible: "Pebble fainted this month."

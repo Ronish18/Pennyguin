@@ -1,0 +1,13 @@
+# TC-11: Maya's history matches the check-in 2 answer key.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element: "History and tokens"
+- tapOn: "History and tokens"
+- assertVisible: "Current streak: 2"
+- assertVisible: "Tokens: 2"
+- assertVisible: "2026-08: Emergency month, streak 3, 4 tokens"

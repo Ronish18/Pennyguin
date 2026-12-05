@@ -19,3 +19,5 @@ xcrun simctl terminate booted host.exp.Exponent
 rm "$(xcrun simctl get_app_container booted host.exp.Exponent data)"/Documents/ExponentExperienceData/@anonymous/pennyguin-*/SQLite/pennyguin.db*
 ```
 
+`demo/` holds the flows for the narrated demo video. They run in order against one continuous session, so use `npm run demo` instead of running them one by one (see `docs/checkin-3/demo-script.md`). `npm run demo -- --auto --yes` runs the whole demo without pauses to check it still works.
+

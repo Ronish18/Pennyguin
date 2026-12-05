@@ -1,0 +1,22 @@
+# TC-05 (end) and TC-06: fix the form, save, land on home at full health.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element: "Remove bill 2"
+- tapOn: "Remove bill 2"
+- scrollUntilVisible:
+    element: "Monthly income"
+    direction: UP
+- tapOn: { text: "Monthly income", index: 1 }
+- eraseText
+- inputText: "3200"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- assertVisible: "Health 100.0% · Happy"
+- assertVisible: "Free budget: \\$2100\\.00"

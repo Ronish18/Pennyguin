@@ -6,7 +6,7 @@
 | --- | --- |
 | This document | Architecture, the ORM layer, front-end validation, testing, and the abstraction roadblocks |
 | [test-cases.md](test-cases.md) | The 13 required test cases. The demo video follows them in order |
-| [demo-script.md](demo-script.md) | What to show and say in the ~5 minute demo video |
+| [demo-script.md](demo-script.md) | The narrated demo video, about 7 minutes. `npm run demo` in `mobile/` runs it segment by segment |
 | [ai-log.md](ai-log.md) | Every Claude Code session: prompt, files changed, what I checked |
 | [mobile/](../../mobile) | The Expo app (iOS, React Native, SDK 58) |
 | [mobile/.maestro/](../../mobile/.maestro) | Automated UI tests, one flow per test case |
@@ -135,7 +135,7 @@ The 13 test cases are in [test-cases.md](test-cases.md). Each one says what is c
 
 The Maestro flows tap through the real app in the iOS simulator, the same way the Android tutorial records and replays tests. Each flow signs up its own user, so the flows don't depend on each other. TC-10 to TC-13 use Maya and Devon from `db/seed.sql`, loaded through a dev-only link on the log in screen. Because of that, TC-11 can check the app against the same answer key I calculated by hand in Check-in 2.
 
-The demo video follows the test cases in order. See [demo-script.md](demo-script.md).
+The demo video follows the test cases in order. `npm run demo` resets the app, opens Metro and runs each segment's Maestro flow when I press Enter, printing my narration from [demo-script.md](demo-script.md) as it goes. The flows are in `mobile/.maestro/demo/`.
 
 ## 5. Overcoming abstraction roadblocks
 

@@ -1,0 +1,13 @@
+# TC-07 (end): Cancel saves nothing, then confirm and go back to home.
+# Free budget $2100, spent $50: (2100 - 50) / 2100 = 97.6%.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: "Cancel"
+- tapOn: "Save expense"
+- tapOn: "Log it"
+- assertVisible: "Health 97.6% · Happy"
+- assertVisible: "Spent: \\$50\\.00"

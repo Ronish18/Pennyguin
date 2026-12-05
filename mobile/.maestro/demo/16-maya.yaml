@@ -1,0 +1,21 @@
+# TC-03 (end) and TC-10: MAYA_K in capitals logs in, and December was created
+# from November: $3400 - $1803 bills - $300 savings = $1297.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: { text: "Email or username", index: 1 }
+- eraseText
+- inputText: MAYA_K
+- tapOn: { text: "Password", index: 1 }
+- eraseText
+- inputText: penguin123
+- pressKey: Enter
+- tapOn: "Log in"
+- tapOn:
+    text: "Not Now"
+    optional: true
+- assertVisible: "Free budget: \\$1297\\.00"
+- assertVisible: "Health 100.0% · Happy"

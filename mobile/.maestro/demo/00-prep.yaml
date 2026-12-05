@@ -1,0 +1,7 @@
+# Off camera: open the app on a fresh database and load Maya and Devon.
+appId: host.exp.Exponent
+---
+- runFlow: ../common/open-app.yaml
+- tapOn: "Load sample accounts \\(dev only\\)"
+- tapOn: "OK"
+- assertVisible: "Welcome back"

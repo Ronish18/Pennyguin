@@ -1,0 +1,12 @@
+# TC-09: $2050 more in regular spending brings it to the $2100 free budget.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: ../common/spend.yaml
+    env: { KIND: expense, TEXT_LABEL: Merchant, AMOUNT: "2050", WHAT: Best Buy }
+- assertVisible: "Health 0.0% · Fainted"
+- assertVisible: "Pebble fainted this month."

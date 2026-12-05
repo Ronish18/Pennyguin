@@ -1,0 +1,23 @@
+# TC-05: bills and savings use up all of the income.
+appId: host.exp.Exponent
+---
+# Each maestro run is its own session, so bring the app back to the front
+# without restarting it.
+- launchApp:
+    stopApp: false
+- tapOn: { text: "Monthly income", index: 1 }
+- eraseText
+- inputText: "1000"
+- pressKey: Enter
+- tapOn: { text: "Bill 1 name", index: 1 }
+- inputText: Rent
+- pressKey: Enter
+- tapOn: { text: "Bill 1 amount", index: 1 }
+- inputText: "900"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Start the month"
+- tapOn: "Start the month"
+- scrollUntilVisible:
+    element: ".*use up all of your income.*"
+    direction: UP
