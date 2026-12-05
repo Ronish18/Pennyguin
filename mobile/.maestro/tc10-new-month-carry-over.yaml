@@ -5,7 +5,9 @@
 # Expected values assume the current month is 2026-12.
 appId: host.exp.Exponent
 ---
-- runFlow: common/log-in-maya.yaml
+- runFlow:
+    file: common/log-in-sample.yaml
+    env: { USER: maya_k }
 - assertVisible: "Pebble"
 - assertVisible: "Free budget: \\$1297\\.00"
 - assertVisible: "Health 100.0% · Happy"

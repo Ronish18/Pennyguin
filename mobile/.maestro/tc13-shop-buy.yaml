@@ -1,0 +1,30 @@
+# TC-13: Devon has 1 token. The 2-token Beanie is blocked, and the 1-token
+# Ice Cream Cone can be bought after confirming, leaving 0 tokens. Then he
+# wears it. Buying is permanent, so this needs freshly loaded sample accounts
+# (see README).
+appId: host.exp.Exponent
+---
+- runFlow:
+    file: common/log-in-sample.yaml
+    env: { USER: devon_p }
+- tapOn: "Shop"
+- assertVisible: "Tokens: 1"
+- scrollUntilVisible:
+    element: "Buy Beanie"
+- tapOn: "Buy Beanie"
+- scrollUntilVisible:
+    element: "You need 2 tokens but have 1."
+    direction: UP
+- scrollUntilVisible:
+    element: "Buy Ice Cream Cone"
+- tapOn: "Buy Ice Cream Cone"
+- assertVisible: "Spend 1 token on Ice Cream Cone\\?"
+- tapOn: "Buy"
+- scrollUntilVisible:
+    element: "Tokens: 0"
+    direction: UP
+- scrollUntilVisible:
+    element: "Wear Ice Cream Cone"
+- tapOn: "Wear Ice Cream Cone"
+- tapOn: "Pennyguin"
+- assertVisible: "Wearing: Ice Cream Cone, Bow Tie"

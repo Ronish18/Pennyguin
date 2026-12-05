@@ -6,6 +6,7 @@ import { Button, Screen } from '@/components/Form';
 import { HealthBar } from '@/components/HealthBar';
 import { ensureMonth } from '@/db/months';
 import { getPenguin } from '@/db/penguins';
+import { getOutfit } from '@/db/shop';
 import { getMonthSummary } from '@/db/summary';
 import { currentMonth } from '@/lib/month';
 import { swatch } from '@/lib/penguinColors';
@@ -28,6 +29,7 @@ export default function Home() {
   const summary = getMonthSummary(user.userId, month);
   if (!summary) return null;
 
+  const outfit = getOutfit(user.userId);
   const left = summary.freeBudget - summary.regularSpent - summary.emergencySpent;
 
   return (
@@ -38,6 +40,9 @@ export default function Home() {
           <Text style={styles.face}>{summary.fainted ? 'x_x' : '•ᴗ•'}</Text>
         </View>
         <Text style={styles.name}>{penguin.penguinName}</Text>
+        {outfit.length ? (
+          <Text style={styles.outfit}>Wearing: {outfit.map((o) => o.itemName).join(', ')}</Text>
+        ) : null}
         {summary.fainted ? <Text style={styles.fainted}>{penguin.penguinName} fainted this month.</Text> : null}
       </View>
 
@@ -54,6 +59,9 @@ export default function Home() {
       <Button title="Log emergency" onPress={() => router.push('/log-spending?kind=emergency')} />
       <Text style={styles.link} onPress={() => router.push('/history')} accessibilityRole="button">
         History and tokens
+      </Text>
+      <Text style={styles.link} onPress={() => router.push('/shop')} accessibilityRole="button">
+        Shop
       </Text>
       <Text style={styles.logOut} onPress={() => setUser(null)} accessibilityRole="button">
         Log out
@@ -78,6 +86,7 @@ const styles = StyleSheet.create({
   face: { fontSize: 28, color: '#111' },
   name: { fontSize: 22, fontWeight: '700', marginTop: 8 },
   fainted: { color: '#6b7280', marginTop: 4 },
+  outfit: { color: '#4b5563', marginTop: 4 },
   stats: { flexDirection: 'row', flexWrap: 'wrap', marginVertical: 20, rowGap: 12 },
   stat: { width: '50%' },
   statLabel: { color: '#6b7280' },

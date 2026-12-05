@@ -4,7 +4,9 @@
 # so it earns 1 + 3 bonus tokens.
 appId: host.exp.Exponent
 ---
-- runFlow: common/log-in-maya.yaml
+- runFlow:
+    file: common/log-in-sample.yaml
+    env: { USER: maya_k }
 - tapOn: "History and tokens"
 - assertVisible: "Current streak: 2"
 - assertVisible: "Tokens: 2"
