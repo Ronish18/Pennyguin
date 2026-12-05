@@ -113,3 +113,23 @@ I used Claude Code in the terminal for this check-in. Each entry has the prompt,
 > 7. **Tests**: add Maestro flows and rows in `docs/checkin-3/test-cases.md` for each feature. Include at least one case the app rejects (free budget ≤ 0, $0 expense, blank merchant) and one where the health bar and mood change after an expense.
 >
 > Keep each PR small, typecheck, run the flows on the iOS simulator before opening each PR, and write down any SQL Drizzle generates that surprises me.
+
+**Files changed**
+
+| PR | Files |
+| --- | --- |
+| #10 Add penguin setup | `mobile/src/db/penguins.ts`, `mobile/src/lib/penguinColors.ts`, `mobile/src/app/penguin-setup.tsx`, `mobile/src/app/index.tsx`, `mobile/src/app/_layout.tsx`, `mobile/.maestro/common/penguin.yaml`, `mobile/.maestro/tc02-duplicate-account.yaml`, `mobile/.maestro/tc03-log-in.yaml`, `mobile/.maestro/tc04-penguin-setup.yaml`, `docs/checkin-3/test-cases.md`, `docs/checkin-3/ai-log.md` |
+| #11 Add month setup | `mobile/src/db/months.ts`, `mobile/src/lib/month.ts`, `mobile/src/app/month-setup.tsx`, `mobile/src/app/index.tsx`, `mobile/src/app/_layout.tsx`, `mobile/src/components/Form.tsx`, `mobile/.maestro/common/month.yaml`, `mobile/.maestro/tc02-duplicate-account.yaml`, `mobile/.maestro/tc03-log-in.yaml`, `mobile/.maestro/tc04-penguin-setup.yaml`, `mobile/.maestro/tc05-month-setup.yaml`, `docs/checkin-3/test-cases.md` |
+| #12 Show health and budget on the home screen | `mobile/src/db/summary.ts`, `mobile/src/components/HealthBar.tsx`, `mobile/src/app/index.tsx`, `mobile/.maestro/tc06-home-summary.yaml`, `docs/checkin-3/test-cases.md` |
+| #13 Log expenses and emergencies | `mobile/src/db/spending.ts`, `mobile/src/app/log-spending.tsx`, `mobile/src/app/index.tsx`, `mobile/src/app/_layout.tsx`, `mobile/.maestro/common/new-user-with-month.yaml`, `mobile/.maestro/common/spend.yaml`, `mobile/.maestro/tc07-log-expense.yaml`, `mobile/.maestro/tc08-emergency-no-faint.yaml`, `mobile/.maestro/tc09-faint.yaml`, `docs/checkin-3/test-cases.md`, `docs/checkin-3/ai-log.md` |
+
+**What I learned and checked**
+
+- **`.get()` doesn't add `LIMIT 1`.** In the Expo driver, `.get()` runs the query with `getAllSync()` and keeps the first row (`drizzle-orm/expo-sqlite/session.js`). The "latest earlier month" query was sending `... order by month desc` with no limit, which reads every past month to use one. Fixed with `.limit(1)`. The same code logs a `.get()` query twice, which looked like a double insert until I read the driver source. It only runs once.
+- **Defaults are copied into the insert.** For expenses Drizzle sends `values (null, ?, ?, ?, (datetime('now', 'localtime')))`: it puts the `logged_at` default from `schema.ts` into the SQL instead of letting SQLite apply its own. The default now lives in two places, so if I change `db/schema.sql` I have to change `schema.ts` too. It does correctly leave out the generated `month` column.
+- Free budget > $0 can only be checked in the app, because it spans three tables. The month, bills and bill amounts save in one `begin … commit`.
+- iOS UI problems I fixed: the decimal pad has no return key (money fields use `numbers-and-punctuation`; `InputAccessoryView` is deprecated in RN 0.88 and didn't render), and the keyboard covering lower fields.
+- Problems with the tools, not the app: Metro in this setup doesn't pick up file changes, so I restart it before every test run. A full disk crashed Maestro's simulator driver until I freed space and rebooted the simulator.
+- Not tested yet: a new month carrying over the previous month's values, because the simulator date would have to change.
+- TC-01 to TC-09 all pass in one run on the iOS 26.4 simulator (8m 25s).
+

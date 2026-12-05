@@ -26,6 +26,7 @@ export default function RootLayout() {
         <Stack.Screen name="sign-up" options={{ title: 'Create account' }} />
         <Stack.Screen name="penguin-setup" options={{ title: 'Meet your penguin' }} />
         <Stack.Screen name="month-setup" options={{ title: 'Set up this month' }} />
+        <Stack.Screen name="log-spending" options={{ presentation: 'modal' }} />
       </Stack>
       <StatusBar style="auto" />
     </SessionProvider>

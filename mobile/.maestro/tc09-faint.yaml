@@ -1,0 +1,25 @@
+# TC-09: mood follows health through the mood_bands table, and regular
+# spending that reaches the free budget makes the penguin faint.
+#   $500  -> (1500 - 500) / 1500  = 66.7% Content
+#   +$500 -> (1500 - 1000) / 1500 = 33.3% Tired
+#   +$500 -> spent = free budget  -> Fainted
+appId: host.exp.Exponent
+---
+- evalScript: ${output.user = 'tc09_' + Date.now().toString().slice(-6)}
+- runFlow:
+    file: common/new-user-with-month.yaml
+    env:
+      USER: ${output.user}
+- runFlow:
+    file: common/spend.yaml
+    env: { KIND: expense, TEXT_LABEL: Merchant, AMOUNT: "500", WHAT: Best Buy }
+- assertVisible: "Health 66.7% · Content"
+- runFlow:
+    file: common/spend.yaml
+    env: { KIND: expense, TEXT_LABEL: Merchant, AMOUNT: "500", WHAT: Target }
+- assertVisible: "Health 33.3% · Tired"
+- runFlow:
+    file: common/spend.yaml
+    env: { KIND: expense, TEXT_LABEL: Merchant, AMOUNT: "500", WHAT: Walmart }
+- assertVisible: "Health 0.0% · Fainted"
+- assertVisible: "Pebble fainted this month."
